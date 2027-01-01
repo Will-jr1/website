@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/sobre.html", "destination": "/sobre", "permanent": true },
+    { "source": "/4bio.html", "destination": "/4bio", "permanent": true },
+    { "source": "/criativos-midia.html", "destination": "/criativos-midia", "permanent": true },
+    { "source": "/fleury-fertilidade.html", "destination": "/fleury-fertilidade", "permanent": true },
+    { "source": "/infraestrutura-multimarcas.html", "destination": "/infraestrutura-multimarcas", "permanent": true },
+    { "source": "/rd-saude.html", "destination": "/rd-saude", "permanent": true },
+    { "source": "/solfacil-marketplace.html", "destination": "/solfacil-marketplace", "permanent": true },
+    { "source": "/typetatts.html", "destination": "/typetatts", "permanent": true },
+    { "source": "/en/about.html", "destination": "/en/about", "permanent": true },
+    { "source": "/en/4bio.html", "destination": "/en/4bio", "permanent": true },
+    { "source": "/en/criativos-midia.html", "destination": "/en/criativos-midia", "permanent": true },
+    { "source": "/en/fleury-fertilidade.html", "destination": "/en/fleury-fertilidade", "permanent": true },
+    { "source": "/en/infraestrutura-multimarcas.html", "destination": "/en/infraestrutura-multimarcas", "permanent": true },
+    { "source": "/en/rd-saude.html", "destination": "/en/rd-saude", "permanent": true },
+    { "source": "/en/solfacil-marketplace.html", "destination": "/en/solfacil-marketplace", "permanent": true },
+    { "source": "/en/typetatts.html", "destination": "/en/typetatts", "permanent": true }
+  ]
+}

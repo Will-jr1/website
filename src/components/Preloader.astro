@@ -1,0 +1,83 @@
+---
+import preloaderSvg from '@/data/preloader-svg.txt?raw';
+
+export interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div
+  id="preloader"
+  aria-hidden="true"
+  style="position:fixed;inset:0;z-index:99999;background:#202020;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:32px;transition:opacity 0.6s ease,visibility 0.6s ease"
+>
+  <div
+    id="pre-logo"
+    style="display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;transform:translateY(12px);transition:opacity 0.7s ease,transform 0.7s ease"
+  >
+    <div style="width:clamp(64px,7vw,88px);line-height:0" set:html={preloaderSvg} />
+    <span
+      style="font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:clamp(13px,1.3vw,16px);color:#fff;letter-spacing:0.3em;text-transform:uppercase;padding-left:0.3em"
+    >
+      {label}
+    </span>
+  </div>
+  <div style="width:220px;height:2px;background:#333;border-radius:2px;overflow:hidden">
+    <div
+      id="pre-bar"
+      style="height:100%;width:0%;background:#fff;border-radius:2px;transition:width 0.05s linear"
+    ></div>
+  </div>
+  <div
+    id="pre-pct"
+    style="font-family:'Roboto Condensed',sans-serif;font-size:11px;letter-spacing:0.25em;color:#555;text-transform:uppercase"
+  >
+    0%
+  </div>
+</div>
+
+<style is:inline>
+  #preloader.done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var el = document.getElementById('pre-logo');
+    if (el) {
+      setTimeout(function () {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 150);
+    }
+    var bar = document.getElementById('pre-bar');
+    var pct = document.getElementById('pre-pct');
+    var pre = document.getElementById('preloader');
+    var cur = 0;
+    var iv = setInterval(function () {
+      cur = Math.min(cur + (90 - cur) * 0.08, 90);
+      if (bar) bar.style.width = cur + '%';
+      if (pct) pct.textContent = Math.round(cur) + '%';
+    }, 50);
+
+    function finish() {
+      clearInterval(iv);
+      if (bar) bar.style.width = '100%';
+      if (pct) pct.textContent = '100%';
+      setTimeout(function () {
+        if (pre) pre.classList.add('done');
+        setTimeout(function () {
+          if (pre) pre.remove();
+        }, 700);
+      }, 300);
+    }
+
+    if (document.readyState === 'complete') finish();
+    else window.addEventListener('load', finish);
+  })();
+</script>

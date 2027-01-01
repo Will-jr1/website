@@ -1,0 +1,8 @@
+---
+import AboutView from '@/components/AboutView.astro';
+import { getAboutData, getSiteSettings } from '@/lib/content';
+
+const [site, data] = await Promise.all([getSiteSettings(), getAboutData('en')]);
+---
+
+<AboutView lang="en" site={site} data={data} />

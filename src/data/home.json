@@ -1,0 +1,712 @@
+{
+  "pt": {
+    "language": "pt",
+    "seo": {
+      "title": "Will Jr. | Brand · Systems · Ops",
+      "description": "Will Jr. · Designer multidisciplinar sênior com 15+ anos entre marca, design systems, produtos digitais e operações criativas para times que precisam escalar."
+    },
+    "hero": {
+      "srTitle": "Will Jr. — Brand, Systems & Ops",
+      "taglineWords": [
+        {
+          "text": "BRAND",
+          "bold": true
+        },
+        {
+          "text": "SYSTEMS",
+          "bold": false
+        },
+        {
+          "text": "OPS",
+          "bold": false
+        }
+      ],
+      "aboutLetter": "D",
+      "aboutText": "esigner multidisciplinar com mais de quinze anos entre marca, sistemas e produtos digitais. Conecto direção de arte, design systems e operação criativa para tirar complexidade da frente e fazer times escalarem.",
+      "scrollHint": "role para baixo para ver mais"
+    },
+    "projects": {
+      "title": "Projetos Selecionados",
+      "subtitle": "Marca, sistemas, operação criativa e produtos digitais",
+      "cards": [
+        {
+          "slug": "infraestrutura-multimarcas",
+          "year": "2025–26",
+          "shortTitle": "Arquitetura de marca para 9+ selos",
+          "company": "Multiverso das Letras",
+          "heroCompany": "Multiverso das Letras · 2025–26",
+          "heroTitle": "Sistema Multimarcas",
+          "description": "Unifiquei a identidade visual de um grupo editorial com mais de 9 selos em uma biblioteca viva no Figma, traduzindo diretrizes complexas de marca em componentes simples para o time de marketing operar sem gargalos.",
+          "image": "/bg-brand.webp",
+          "pills": [
+            {
+              "strong": "9+ selos",
+              "text": "Biblioteca única no Figma"
+            },
+            {
+              "strong": "Regras em componentes",
+              "text": "Marca, orientação e cor"
+            },
+            {
+              "strong": "Autoatendimento",
+              "text": "Mockups no Figma e no Loop"
+            }
+          ],
+          "ctaLabel": "Ver projeto"
+        },
+        {
+          "slug": "4bio",
+          "year": "2018–26",
+          "shortTitle": "4BIO: Dois donos, zero redesigns",
+          "company": "4BIO · RD Saúde",
+          "heroCompany": "4BIO · 2018–26",
+          "heroTitle": "4BIO: Dois donos, zero redesigns",
+          "description": "Em 2018–19, redesenhei a 4BIO para durar além de mim: versões positiva e negativa, malha proporcional e espaço previsto para endossos institucionais. Veio o manual mesclado da RD Saúde, depois a venda ao Grupo Profarma, em 2026, e a marca não precisou ser refeita. Só ajustes mínimos, como a tagline. Marca que resiste à troca de dono não é sorte, é sistema.",
+          "image": "/4bio/bg-4bio.webp",
+          "pills": [
+            {
+              "strong": "Zero redesigns",
+              "text": "Em 2 trocas de controle"
+            },
+            {
+              "strong": "Núcleo intacto",
+              "text": "Só a tagline foi ajustada"
+            }
+          ],
+          "ctaLabel": "Ver projeto"
+        },
+        {
+          "slug": "rd-saude",
+          "year": "2024",
+          "shortTitle": "Brand-to-Digital: Portal modular",
+          "company": "RD Saúde",
+          "heroCompany": "RD Saúde · 2024",
+          "heroTitle": "Nova marca em 20 páginas modulares",
+          "description": "Traduzi o novo manual de marca da RD Saúde para o portal institucional, transformando diretrizes visuais em blocos reutilizáveis para manter consistência de marca mesmo em entregas aceleradas.",
+          "image": "/imgs/rdsaude.webp",
+          "pills": [
+            {
+              "strong": "20 páginas",
+              "text": "Entregues em 5 meses"
+            },
+            {
+              "strong": "8 templates",
+              "text": "12 componentes principais"
+            },
+            {
+              "strong": "50% menos lead time",
+              "text": "De 3 dias para 1,5 por página"
+            }
+          ],
+          "ctaLabel": "Ver projeto"
+        },
+        {
+          "slug": "criativos-midia",
+          "year": "2026",
+          "shortTitle": "Escala criativa: 75 peças sem retrabalho",
+          "company": "Multiletras",
+          "heroCompany": "Multiletras · 2026",
+          "heroTitle": "75 peças sem retrabalho",
+          "description": "Antes de dar o primeiro clique no Figma, usei IA para tabular o texto corrido do Jira em planilha e vi de cara que a copy de 75 peças ia estourar o layout. Alinhamos os textos com o e-commerce na origem e geramos os desdobramentos a partir de uma peça master, matando o loop de refação.",
+          "image": "/bg-criativos.webp",
+          "pills": [
+            {
+              "strong": "Lote de 8+ peças",
+              "text": "Desdobramento por 1 matriz"
+            },
+            {
+              "strong": "IA + Dados",
+              "text": "Validação pré-layout"
+            },
+            {
+              "strong": "30h evitadas",
+              "text": "Estimativa de retrabalho"
+            }
+          ],
+          "ctaLabel": "Ver projeto"
+        },
+        {
+          "slug": "solfacil-marketplace",
+          "year": "2022",
+          "shortTitle": "Jornada B2B em 2 cliques",
+          "company": "Solfácil",
+          "heroCompany": "Solfácil · 2022",
+          "heroTitle": "Fluidez e conversão no Marketplace",
+          "description": "Junto com o time de negócio, redesenhei um fluxo cheio de etapas soltas e o transformei numa operação mais clara e focada em resultado.",
+          "image": "/imgs/solfacil.webp",
+          "pills": [
+            {
+              "strong": "4 → 2 cliques",
+              "text": "No desktop; 4 → 3 no mobile"
+            },
+            {
+              "strong": "Trava preventiva",
+              "text": "Evita o estado \"0 produtos\""
+            },
+            {
+              "strong": "Validado com 5 usuários",
+              "text": "SUS 90, em protótipo"
+            }
+          ],
+          "ctaLabel": "Ver projeto"
+        },
+        {
+          "slug": "fleury-fertilidade",
+          "year": "2021",
+          "shortTitle": "De vitrine a autosserviço",
+          "company": "Grupo Fleury",
+          "heroCompany": "Grupo Fleury · 2021",
+          "heroTitle": "Agendamento digital escalável",
+          "description": "Transformei o site institucional em uma ferramenta de uso real, reduzindo os processos manuais e automatizando o agendamento e a busca por especialistas.",
+          "image": "/imgs/fleury.webp",
+          "pills": [
+            {
+              "strong": "Produto Utilitário",
+              "text": "De vitrine a serviço"
+            },
+            {
+              "strong": "Autosserviço",
+              "text": "Busca de especialistas"
+            },
+            {
+              "strong": "Solução reutilizada",
+              "text": "No Fleury Hospital do Dia"
+            }
+          ],
+          "ctaLabel": "Ver projeto"
+        },
+        {
+          "slug": "typetatts",
+          "year": "2016",
+          "shortTitle": "Typetatts: Tipografia & Craft",
+          "company": "Projeto autoral",
+          "heroCompany": "Projeto autoral · 2016",
+          "heroTitle": "Typetatts",
+          "description": "Série autoral que cruza a precisão anatômica da tipografia clássica com a estética tradicional da tatuagem old school. Projeto experimental com repercussão em publicações internacionais de design.",
+          "image": "/imgs/typetatts.webp",
+          "pills": [
+            {
+              "strong": "Tipografia",
+              "text": "Old school × Type"
+            },
+            {
+              "strong": "Ilustração",
+              "text": "Série autoral"
+            },
+            {
+              "strong": "Direção de Arte",
+              "text": "Mídia espontânea"
+            }
+          ],
+          "ctaLabel": "Ver projeto"
+        }
+      ]
+    },
+    "capabilities": {
+      "title": "O que eu construo",
+      "subtitle": "Do conceito visual à operação que mantém marca e produto de pé",
+      "items": [
+        {
+          "num": "01 / CORE",
+          "tag": "Brand & Craft",
+          "titleHtml": "Brand Design &amp; <em>Direção de Arte</em>",
+          "description": "Identidades visuais, sistemas gráficos, tipografia e acabamento visual desenhados para durar, diferenciar e sustentar a personalidade da marca em qualquer ponto de contato.",
+          "deliverables": [
+            "Identidade Visual",
+            "Rebranding",
+            "Direção de Arte",
+            "Tipografia & Craft"
+          ]
+        },
+        {
+          "num": "02 / ESTRUTURA",
+          "tag": "Ecossistemas",
+          "titleHtml": "Arquitetura de <em>Marca</em>",
+          "description": "Organização visual de portfólios complexos, selos e sub-marcas. Definição de hierarquia, endossos e regras de convivência para escalar sem perder unidade.",
+          "deliverables": [
+            "Sistemas Multimarcas",
+            "Co-branding",
+            "Endossos Institucionais"
+          ]
+        },
+        {
+          "num": "03 / ESCALA",
+          "tag": "Sistemas",
+          "titleHtml": "Brand &amp; Design <em>Systems</em>",
+          "description": "Manuais vivos, bibliotecas modulares no Figma e tokens que dão autonomia para times de marketing, design e engenharia entregarem com consistência e velocidade.",
+          "deliverables": [
+            "Design Systems",
+            "Bibliotecas Figma",
+            "Brand-to-Digital"
+          ]
+        },
+        {
+          "num": "04 / OPERAÇÃO",
+          "tag": "Ops & IA",
+          "titleHtml": "Design &amp; Creative <em>Ops</em>",
+          "description": "Fluxos, templates mestres, scripts e uso pragmático de IA para escalar campanhas e entregas digitais, validar briefings antes do layout e eliminar loops de retrabalho.",
+          "deliverables": [
+            "Workflows com IA",
+            "Automação de Ativos",
+            "Governança Criativa"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "title": "Como penso e trabalho",
+      "subtitle": "Critério antes do pixel, e estrutura técnica para sustentar a ideia",
+      "leadStrong": "Ideia ambiciosa sem sustentação morre no slide.",
+      "leadMuted": "Eu penso antes de executar, e uso sistemas, código e IA para tirar do papel o que normalmente travaria no caminho.",
+      "items": [
+        {
+          "num": "01",
+          "title": "Pensar antes de executar",
+          "description": "Antes de abrir o Figma ou escrever código, alinho contexto, dados e critérios de negócio. Resolver a estrutura na origem evita retrabalho em cascata e dá direção real para a criação."
+        },
+        {
+          "num": "02",
+          "title": "Sistema a serviço do craft",
+          "description": "Um manual de marca ou design system só funciona se resiste à rotina real do time. Transformo regras em componentes vivos justamente para sobrar tempo para o que diferencia o trabalho: direção de arte e consistência."
+        },
+        {
+          "num": "03",
+          "title": "IA como engenharia criativa",
+          "description": "Trato IA menos como atalho estético e mais como infraestrutura de processo — estruturando dados, validando consistência de marca e prototipando ferramentas próprias para sustentar ideias ousadas até a produção."
+        }
+      ],
+      "footerNote": "Ferramentas próprias, experimentos com IA e automações construídas fora do Figma.",
+      "ctaLabel": "Veja no detalhe no GitHub ↗",
+      "ctaUrl": "https://github.com/Will-jr1"
+    },
+    "stack": {
+      "title": "Stack & Ecossistema Técnico",
+      "subtitle": "Do conceito visual à automação: ferramentas onde fazem mais sentido no processo",
+      "items": [
+        {
+          "iconKey": "figma",
+          "name": "Figma",
+          "role": "Brand systems, bibliotecas modulares e interfaces"
+        },
+        {
+          "iconKey": "illustrator",
+          "name": "Illustrator",
+          "role": "Identidade visual, sistemas vetoriais e lettering"
+        },
+        {
+          "iconKey": "photoshop",
+          "name": "Photoshop",
+          "role": "Direção de arte, tratamento e automação de mockups"
+        },
+        {
+          "iconKey": "motion",
+          "name": "Figma Motion · After Effects",
+          "role": "Motion de marca e animação"
+        },
+        {
+          "iconKey": "figjam",
+          "name": "FigJam",
+          "role": "Arquitetura de marca, workshops e alinhamento"
+        },
+        {
+          "iconKey": "claude",
+          "name": "Claude Code",
+          "role": "Creative Ops, automações e ferramentas internas"
+        },
+        {
+          "iconKey": "terminal",
+          "name": "Sublime Text 3 · Terminal",
+          "role": "Scripts, tokens e código front-end"
+        },
+        {
+          "iconKey": "figma-make",
+          "name": "Figma Make",
+          "role": "Protótipos interativos e provas de conceito"
+        }
+      ]
+    },
+    "timeline": {
+      "title": "Bagagem & Escopo",
+      "subtitle": "15+ anos conectando direção de arte, sistemas de marca, produto e operação",
+      "rows": [
+        {
+          "period": "2025 — Hoje",
+          "context": "Multiverso das Letras · Senior Designer",
+          "scope": "Arquitetura visual multimarcas, sistemas de componentes, automação de ativos e governança criativa."
+        },
+        {
+          "period": "2023 — 2025",
+          "context": "Freelance · RD Saúde e outras marcas",
+          "scope": "Portal institucional modular da RD Saúde e projetos de design para marcas como Drogasil, Raia, Veolia e Natuzzi Italia."
+        },
+        {
+          "period": "2021 — 2023",
+          "context": "Grupo Fleury · Solfácil",
+          "scope": "Product Designer em produtos digitais: agendamento de fertilidade no Fleury e evolução do marketplace B2B na Solfácil."
+        },
+        {
+          "period": "2011 — 2021",
+          "context": "Agências, RD Saúde & UOL",
+          "scope": "Mais de uma década entre front-end, direção de arte, UI e migração para produtos digitais."
+        }
+      ],
+      "ctaLabel": "Ver trajetória completa no Sobre →",
+      "ctaHref": "/sobre"
+    }
+  },
+  "en": {
+    "language": "en",
+    "seo": {
+      "title": "Will Jr. | Brand · Systems · Ops",
+      "description": "Will Jr. · Senior multidisciplinary designer with 15+ years across brand, design systems, digital products, and creative operations for teams that need to scale."
+    },
+    "hero": {
+      "srTitle": "Will Jr. — Brand, Systems & Ops",
+      "taglineWords": [
+        {
+          "text": "BRAND",
+          "bold": true
+        },
+        {
+          "text": "SYSTEMS",
+          "bold": false
+        },
+        {
+          "text": "OPS",
+          "bold": false
+        }
+      ],
+      "aboutLetter": "M",
+      "aboutText": "ultidisciplinary designer with over fifteen years across brand, systems, and digital products. I bridge art direction, design systems, and creative operations to cut through complexity and help teams scale.",
+      "scrollHint": "scroll down to explore"
+    },
+    "projects": {
+      "title": "Selected Projects",
+      "subtitle": "Brand, systems, creative operations, and digital products",
+      "cards": [
+        {
+          "slug": "infraestrutura-multimarcas",
+          "year": "2025–26",
+          "shortTitle": "Brand architecture for 9+ imprints",
+          "company": "Multiverso das Letras",
+          "heroCompany": "Multiverso das Letras · 2025–26",
+          "heroTitle": "Multi-Brand System",
+          "description": "Unified the visual identity of a publishing group with over 9 imprints into a single living Figma library, translating complex brand guidelines into accessible components so marketing teams can operate without bottlenecks.",
+          "image": "/bg-brand.webp",
+          "pills": [
+            {
+              "strong": "9+ imprints",
+              "text": "Single Figma library"
+            },
+            {
+              "strong": "Rules in components",
+              "text": "Brand, layout & color"
+            },
+            {
+              "strong": "Self-service",
+              "text": "Mockups in Figma & Loop"
+            }
+          ],
+          "ctaLabel": "View project"
+        },
+        {
+          "slug": "4bio",
+          "year": "2018–26",
+          "shortTitle": "4BIO: Two owners, zero redesigns",
+          "company": "4BIO · RD Saúde",
+          "heroCompany": "4BIO · 2018–26",
+          "heroTitle": "4BIO: Two owners, zero redesigns",
+          "description": "In 2018–19, I redesigned 4BIO to outlast me: positive and negative lockups, a proportional grid, and built-in room for institutional endorsements. Through RD Saúde's merged brand manual and the 2026 sale to Grupo Profarma, the identity never had to be redone — only minor adjustments like the tagline. A brand that survives ownership changes isn't luck, it's a system.",
+          "image": "/4bio/bg-4bio.webp",
+          "pills": [
+            {
+              "strong": "Zero redesigns",
+              "text": "Across 2 ownership changes"
+            },
+            {
+              "strong": "Core intact",
+              "text": "Only the tagline changed"
+            }
+          ],
+          "ctaLabel": "View project"
+        },
+        {
+          "slug": "rd-saude",
+          "year": "2024",
+          "shortTitle": "Brand-to-Digital: Modular portal",
+          "company": "RD Saúde",
+          "heroCompany": "RD Saúde · 2024",
+          "heroTitle": "New brand across 20 modular pages",
+          "description": "Translated RD Saúde's new brand manual into a modular institutional web portal, turning visual guidelines into reusable building blocks to keep brand consistency intact even at high delivery speed.",
+          "image": "/imgs/rdsaude.webp",
+          "pills": [
+            {
+              "strong": "20 pages",
+              "text": "Delivered in 5 months"
+            },
+            {
+              "strong": "8 templates",
+              "text": "12 core components"
+            },
+            {
+              "strong": "50% less lead time",
+              "text": "From 3 to 1.5 days per page"
+            }
+          ],
+          "ctaLabel": "View project"
+        },
+        {
+          "slug": "criativos-midia",
+          "year": "2026",
+          "shortTitle": "Creative scale: 75 assets, zero rework",
+          "company": "Multiletras",
+          "heroCompany": "Multiletras · 2026",
+          "heroTitle": "75 assets, zero rework",
+          "description": "Before making a single click in Figma, I used AI to parse unstructured Jira briefings into a spreadsheet and spotted right away that copy across 75 assets would break the layout. We aligned the copy with e-commerce at the source and rolled out every variant from one master template, killing the revision loop.",
+          "image": "/bg-criativos.webp",
+          "pills": [
+            {
+              "strong": "8+ asset batches",
+              "text": "Rollout from 1 master"
+            },
+            {
+              "strong": "AI + Data",
+              "text": "Pre-layout validation"
+            },
+            {
+              "strong": "30h saved",
+              "text": "Estimated rework avoided"
+            }
+          ],
+          "ctaLabel": "View project"
+        },
+        {
+          "slug": "solfacil-marketplace",
+          "year": "2022",
+          "shortTitle": "B2B journey in 2 clicks",
+          "company": "Solfácil",
+          "heroCompany": "Solfácil · 2022",
+          "heroTitle": "Flow & conversion in the Marketplace",
+          "description": "Partnering with the business team, I redesigned a fragmented filtering flow into a clearer, outcome-driven B2B purchasing experience.",
+          "image": "/imgs/solfacil.webp",
+          "pills": [
+            {
+              "strong": "4 → 2 clicks",
+              "text": "On desktop; 4 → 3 on mobile"
+            },
+            {
+              "strong": "Preventive guard",
+              "text": "Eliminates \"0 products\" dead ends"
+            },
+            {
+              "strong": "Validated with 5 users",
+              "text": "SUS 90 on prototype"
+            }
+          ],
+          "ctaLabel": "View project"
+        },
+        {
+          "slug": "fleury-fertilidade",
+          "year": "2021",
+          "shortTitle": "From showcase to self-service",
+          "company": "Grupo Fleury",
+          "heroCompany": "Grupo Fleury · 2021",
+          "heroTitle": "Scalable digital scheduling",
+          "description": "Turned a static institutional website into a working digital service, cutting manual steps and automating appointment scheduling and specialist search.",
+          "image": "/imgs/fleury.webp",
+          "pills": [
+            {
+              "strong": "Utility product",
+              "text": "From showcase to service"
+            },
+            {
+              "strong": "Self-service",
+              "text": "Specialist finder"
+            },
+            {
+              "strong": "Reused solution",
+              "text": "Adopted by Fleury Hospital do Dia"
+            }
+          ],
+          "ctaLabel": "View project"
+        },
+        {
+          "slug": "typetatts",
+          "year": "2016",
+          "shortTitle": "Typetatts: Typography & Craft",
+          "company": "Personal project",
+          "heroCompany": "Personal project · 2016",
+          "heroTitle": "Typetatts",
+          "description": "An independent series combining the anatomical precision of classic typography with traditional old-school tattoo aesthetics. An experimental project featured in international design publications.",
+          "image": "/imgs/typetatts.webp",
+          "pills": [
+            {
+              "strong": "Typography",
+              "text": "Old school × Type"
+            },
+            {
+              "strong": "Illustration",
+              "text": "Independent series"
+            },
+            {
+              "strong": "Art Direction",
+              "text": "International press"
+            }
+          ],
+          "ctaLabel": "View project"
+        }
+      ]
+    },
+    "capabilities": {
+      "title": "What I Build",
+      "subtitle": "From visual concept to the operations that keep brands and products standing",
+      "items": [
+        {
+          "num": "01 / CORE",
+          "tag": "Brand & Craft",
+          "titleHtml": "Brand Design &amp; <em>Art Direction</em>",
+          "description": "Visual identities, graphic systems, typography, and craft built to endure, differentiate, and hold a brand's personality across every touchpoint.",
+          "deliverables": [
+            "Visual Identity",
+            "Rebranding",
+            "Art Direction",
+            "Typography & Craft"
+          ]
+        },
+        {
+          "num": "02 / STRUCTURE",
+          "tag": "Ecosystems",
+          "titleHtml": "Brand <em>Architecture</em>",
+          "description": "Visual organization for complex portfolios, imprints, and sub-brands. Clear hierarchy, endorsement rules, and coexistence systems that scale without losing unity.",
+          "deliverables": [
+            "Multi-Brand Systems",
+            "Co-branding",
+            "Institutional Endorsements"
+          ]
+        },
+        {
+          "num": "03 / SCALE",
+          "tag": "Systems",
+          "titleHtml": "Brand &amp; Design <em>Systems</em>",
+          "description": "Living guidelines, modular Figma libraries, and tokens that give marketing, design, and engineering teams the autonomy to ship with speed and consistency.",
+          "deliverables": [
+            "Design Systems",
+            "Figma Libraries",
+            "Brand-to-Digital"
+          ]
+        },
+        {
+          "num": "04 / OPERATIONS",
+          "tag": "Ops & AI",
+          "titleHtml": "Design &amp; Creative <em>Ops</em>",
+          "description": "Workflows, master templates, scripts, and pragmatic AI pipelines to scale campaigns and digital deliveries, validate briefings before layout, and eliminate rework loops.",
+          "deliverables": [
+            "AI Workflows",
+            "Asset Automation",
+            "Creative Governance"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "title": "How I Think & Work",
+      "subtitle": "Clarity before the pixel — and technical structure to back the idea",
+      "leadStrong": "An ambitious idea without structure dies in the deck.",
+      "leadMuted": "I think before I execute — using systems, code, and AI to ship what usually gets stuck along the way.",
+      "items": [
+        {
+          "num": "01",
+          "title": "Think before executing",
+          "description": "Before opening Figma or writing code, I align context, data, and business criteria. Fixing the structure at the source prevents cascading rework and gives creative work real direction."
+        },
+        {
+          "num": "02",
+          "title": "Systems in service of craft",
+          "description": "A brand manual or design system only works if it survives a team's daily pace. I turn rules into living components so there's room left for what actually sets work apart: art direction and consistency."
+        },
+        {
+          "num": "03",
+          "title": "AI as creative engineering",
+          "description": "I treat AI less as an aesthetic shortcut and more as process infrastructure — structuring data, validating brand compliance, and prototyping custom tools to carry bold ideas all the way to production."
+        }
+      ],
+      "footerNote": "Custom tools, AI experiments, and automations built beyond Figma.",
+      "ctaLabel": "See the details on GitHub ↗",
+      "ctaUrl": "https://github.com/Will-jr1"
+    },
+    "stack": {
+      "title": "Stack & Technical Ecosystem",
+      "subtitle": "From visual concept to automation: the right tools at each stage of the process",
+      "items": [
+        {
+          "iconKey": "figma",
+          "name": "Figma",
+          "role": "Brand systems, modular libraries & interfaces"
+        },
+        {
+          "iconKey": "illustrator",
+          "name": "Illustrator",
+          "role": "Visual identity, vector systems & lettering"
+        },
+        {
+          "iconKey": "photoshop",
+          "name": "Photoshop",
+          "role": "Art direction, retouching & mockup automation"
+        },
+        {
+          "iconKey": "motion",
+          "name": "Figma Motion · After Effects",
+          "role": "Brand motion & animation"
+        },
+        {
+          "iconKey": "figjam",
+          "name": "FigJam",
+          "role": "Brand architecture, workshops & alignment"
+        },
+        {
+          "iconKey": "claude",
+          "name": "Claude Code",
+          "role": "Creative Ops, automations & internal tools"
+        },
+        {
+          "iconKey": "terminal",
+          "name": "Sublime Text 3 · Terminal",
+          "role": "Scripts, tokens & front-end code"
+        },
+        {
+          "iconKey": "figma-make",
+          "name": "Figma Make",
+          "role": "Interactive prototypes & proofs of concept"
+        }
+      ]
+    },
+    "timeline": {
+      "title": "Background & Scope",
+      "subtitle": "15+ years connecting art direction, brand systems, product, and operations",
+      "rows": [
+        {
+          "period": "2025 — Present",
+          "context": "Multiverso das Letras · Senior Designer",
+          "scope": "Multi-brand visual architecture, component systems, asset automation, and creative governance."
+        },
+        {
+          "period": "2023 — 2025",
+          "context": "Freelance · RD Saúde & other brands",
+          "scope": "Modular institutional portal for RD Saúde and design projects for brands including Drogasil, Raia, Veolia, and Natuzzi Italia."
+        },
+        {
+          "period": "2021 — 2023",
+          "context": "Grupo Fleury · Solfácil",
+          "scope": "Product Designer on digital products: fertility scheduling at Fleury and B2B marketplace evolution at Solfácil."
+        },
+        {
+          "period": "2011 — 2021",
+          "context": "Agencies, RD Saúde & UOL",
+          "scope": "Over a decade across front-end, art direction, UI, and transition into digital products."
+        }
+      ],
+      "ctaLabel": "View full background on About →",
+      "ctaHref": "/en/about"
+    }
+  }
+}

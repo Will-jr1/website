@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+studio/node_modules/
+
+# Build outputs
+dist/
+studio/dist/
+.astro/
+studio/.sanity/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+studio/.env
+studio/.env.*
+!studio/.env.example
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json

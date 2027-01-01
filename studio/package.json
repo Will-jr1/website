@@ -1,0 +1,23 @@
+{
+  "name": "willjr-sanity-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity Studio CMS para o portfólio Will Jr.",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.77.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@sanity/types": "^3.77.0",
+    "@types/react": "^18.3.18",
+    "typescript": "^5.8.2"
+  }
+}

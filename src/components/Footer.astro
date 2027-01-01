@@ -1,0 +1,44 @@
+---
+import type { Lang, SiteSettings } from '@/lib/types';
+
+export interface Props {
+  lang: Lang;
+  site: SiteSettings;
+  variant?: 'home' | 'about' | 'case';
+}
+
+const { lang, site, variant = 'case' } = Astro.props;
+const footer = site[lang].footer;
+---
+
+{variant === 'about' ? (
+  <>
+    <footer>
+      <div class="cta rv">
+        <span class="cta__label">{footer.ctaLabel}</span>
+        <div class="cta__line" aria-hidden="true"></div>
+        <a class="cta__email" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </footer>
+    <div class="tfv-wrap" id="tfv-wrap" aria-hidden="true">
+      <div class="tfv-text" id="tfv-text" data-tfv-text={footer.revealPhrase}></div>
+    </div>
+  </>
+) : (
+  <>
+    <footer class="footer-section">
+      <div class="cta reveal">
+        <span class="cta__label"><strong>{footer.ctaLabel}</strong></span>
+        <div class="cta__line" aria-hidden="true"></div>
+        <span class="cta__email">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </span>
+      </div>
+    </footer>
+    {variant === 'case' && (
+      <div class="tfv-wrap" id="tfv-wrap" aria-hidden="true">
+        <div class="tfv-text" id="tfv-text" data-tfv-text={footer.revealPhrase}></div>
+      </div>
+    )}
+  </>
+)}

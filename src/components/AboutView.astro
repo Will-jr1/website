@@ -1,0 +1,207 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import StackSection from '@/components/StackSection.astro';
+import '@/styles/about.css';
+import type { AboutData, Lang, SiteSettings } from '@/lib/types';
+
+export interface Props {
+  lang: Lang;
+  site: SiteSettings;
+  data: AboutData;
+}
+
+const { lang, site, data } = Astro.props;
+const canonicalPath = lang === 'pt' ? '/sobre' : '/en/about';
+const baseUrl = site.siteUrl.replace(/\/$/, '');
+
+const profileJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${baseUrl}${canonicalPath}`,
+  inLanguage: site[lang].langCode,
+  mainEntity: {
+    '@type': 'Person',
+    name: site.brandName,
+    url: baseUrl,
+    email: `mailto:${site.email}`,
+    image: `${baseUrl}${data.portraitSkills.portraitSrc}`,
+    description: data.seo.description,
+    sameAs: site.socialLinks.map((s) => s.url),
+  },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  site={site}
+  title={data.seo.title}
+  description={data.seo.description}
+  canonicalPath={canonicalPath}
+  alternatePtPath="/sobre"
+  alternateEnPath="/en/about"
+  ogType="profile"
+  ogImage={data.portraitSkills.portraitSrc}
+  ogImageAlt={data.portraitSkills.portraitAlt}
+  includeLenis={true}
+  includeScriptFonts={true}
+  jsonLd={profileJsonLd}
+>
+  <canvas id="cursor-face" aria-hidden="true"></canvas>
+  <canvas id="cursor-peace-cv" aria-hidden="true"></canvas>
+  <canvas id="cursor-eye" aria-hidden="true"></canvas>
+
+  <Nav
+    lang={lang}
+    site={site}
+    mode="site"
+    currentPage="about"
+    ptHref="/sobre"
+    enHref="/en/about"
+    navId="nav"
+  />
+
+  <header class="hero pad">
+    <h1 id="heroTitle">
+      {data.hero.titleLines.map((line, i) => (
+        <>
+          {i > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </h1>
+    <div class="sub lbl rv">
+      <span>{data.hero.leftTag}</span>
+      <span>{data.hero.rightTag}</span>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pad" aria-labelledby="profile-heading">
+      <div class="head lbl rv">
+        <b>{data.profile.indexLabel}</b>
+        <h2 id="profile-heading" class="lbl">{data.profile.sectionLabel}</h2>
+      </div>
+      <div class="profile">
+        <p class="lead scrub" data-dc>{data.profile.lead}</p>
+        <div class="txt">
+          {data.profile.paragraphs.map((p) => (
+            <p class="scrub">{p}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="pad" aria-labelledby="trajectory-heading">
+      <div class="head lbl rv">
+        <b>{data.trajectory.indexLabel}</b>
+        <h2 id="trajectory-heading" class="lbl">{data.trajectory.sectionLabel}</h2>
+      </div>
+      <div class="tl">
+        {data.trajectory.columns.map((col, colIdx) => (
+          <div class="tl__col rv" style={colIdx > 0 ? `--d:${(colIdx * 0.08).toFixed(2)}s` : undefined}>
+            <span class="tl__step lbl">{col.step}</span>
+            <h3 class="tl__title">{col.title}</h3>
+            <ul class="tl__list">
+              {col.jobs.map((job, jobIdx) => {
+                const panelId = `job-panel-${colIdx}-${jobIdx}`;
+                return (
+                  <li class="tl__job">
+                    <button
+                      type="button"
+                      class="tl__trig"
+                      aria-expanded="false"
+                      aria-controls={panelId}
+                    >
+                      <span class="tl__meta">
+                        <span class="tl__yr">{job.year}</span>
+                        <span class="tl__co">{job.company}</span>
+                        <span class="tl__role">{job.role}</span>
+                      </span>
+                      <span class="tl__btn" aria-hidden="true">
+                        <svg viewBox="0 0 12 12">
+                          <path d="M6 1v10M1 6h10" />
+                        </svg>
+                      </span>
+                    </button>
+                    <div class="tl__box" id={panelId} role="region">
+                      <div class="tl__box-in">
+                        <div class="tl__card">{job.details}</div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="pad" aria-labelledby="skills-heading">
+      <div class="head lbl rv">
+        <b>{data.portraitSkills.indexLabel}</b>
+        <h2 id="skills-heading" class="lbl">{data.portraitSkills.sectionLabel}</h2>
+      </div>
+      <div class="duo">
+        <figure class="rv">
+          <div class="photo">
+            <img
+              src={data.portraitSkills.portraitSrc}
+              alt={data.portraitSkills.portraitAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          {data.portraitSkills.portraitCaption && (
+            <figcaption class="cap lbl">{data.portraitSkills.portraitCaption}</figcaption>
+          )}
+        </figure>
+
+        <div class="sk">
+          <ol>
+            {data.portraitSkills.skills.map((skill, idx) => (
+              <li class="rv" style={`--d:${(idx * 0.04).toFixed(2)}s`}>{skill}</li>
+            ))}
+          </ol>
+          <h3 class="lbl rv">{data.portraitSkills.interestTitle}</h3>
+          <div class="tags rv">
+            {data.portraitSkills.tags.map((tag) => (
+              <span>{tag}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <StackSection
+      title={data.tools.title}
+      subtitle={data.tools.subtitle}
+      items={data.tools.items}
+      sectionId="tools"
+    />
+
+    <section class="mosaic" aria-labelledby="calligraphy-heading">
+      <div class="head lbl rv">
+        <b>{data.calligraphy.indexLabel}</b>
+        <h2 id="calligraphy-heading" class="lbl">{data.calligraphy.sectionLabel}</h2>
+      </div>
+      <div class="off">
+        <p class="lead scrub">{data.calligraphy.lead}</p>
+        <p class="scrub">{data.calligraphy.description}</p>
+      </div>
+      <div class="cal">
+        {data.calligraphy.images.map((img, idx) => (
+          <figure class="rv" style={`--d:${((idx % 3) * 0.07).toFixed(2)}s`}>
+            <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+          </figure>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} site={site} variant="about" />
+
+  <script is:inline src="/scripts/about.js"></script>
+</BaseLayout>

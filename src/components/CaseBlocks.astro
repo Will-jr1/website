@@ -1,0 +1,246 @@
+---
+import { resolveImageUrl } from '@/lib/sanity';
+import type { CaseBlock } from '@/lib/types';
+
+export interface Props {
+  blocks: CaseBlock[];
+}
+
+const { blocks = [] } = Astro.props;
+---
+
+{blocks.map((block) => {
+  if (block._type === 'splitSection') {
+    const reverse = Boolean(block.reverse);
+    const media = block.media || [];
+    const textCol = (
+      <div class="split-col-text">
+        <div class="sticky-box">
+          {(block.indexLabel || block.subtitle) && (
+            <div class="sec-index">
+              {block.indexLabel && <span class="idx">{block.indexLabel}</span>}
+              {block.subtitle && <span class="sub">{block.subtitle}</span>}
+            </div>
+          )}
+          {block.title && <h2 class="case-section-title">{block.title}</h2>}
+          {(block.paragraphs || []).map((p: string) => (
+            <p class="case-p">{p}</p>
+          ))}
+          {block.calloutValue && (
+            <div class="brutal-callout">
+              {block.calloutLabel && <span class="brutal-callout__k">{block.calloutLabel}</span>}
+              <span class="brutal-callout__v">{block.calloutValue}</span>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+    const mediaCol = (
+      <div class="split-col-media">
+        {media.map((item: any) => {
+          const src = resolveImageUrl(item.image || item.url);
+          if (!src) return null;
+          return (
+            <figure class="case-img-wrap reveal">
+              <div class="case-img-frame">
+                <img src={src} alt={item.alt || ''} loading="lazy" decoding="async" />
+              </div>
+              {(item.tag || item.caption) && (
+                <figcaption class="case-img-meta">
+                  {item.tag && <span class="label case-img-tag">{item.tag}</span>}
+                  {item.caption && <span class="case-img-caption">{item.caption}</span>}
+                </figcaption>
+              )}
+            </figure>
+          );
+        })}
+      </div>
+    );
+    return (
+      <section class={`split-section ${reverse ? 'split-section--reverse' : ''}`}>
+        {reverse ? (
+          <>
+            {mediaCol}
+            {textCol}
+          </>
+        ) : (
+          <>
+            {textCol}
+            {mediaCol}
+          </>
+        )}
+      </section>
+    );
+  }
+
+  if (block._type === 'dualGrid') {
+    const cells = block.cells || [];
+    return (
+      <section class="dual-grid">
+        {cells.map((cell: any) => {
+          const src = resolveImageUrl(cell.image || cell.imageUrl);
+          return (
+            <div class="dual-grid__cell">
+              <div class="dual-grid__txt">
+                {(cell.indexLabel || cell.subtitle) && (
+                  <div class="sec-index">
+                    {cell.indexLabel && <span class="idx">{cell.indexLabel}</span>}
+                    {cell.subtitle && <span class="sub">{cell.subtitle}</span>}
+                  </div>
+                )}
+                {cell.title && <h2 class="case-section-title">{cell.title}</h2>}
+                {(cell.paragraphs || []).map((p: string) => (
+                  <p class="case-p">{p}</p>
+                ))}
+              </div>
+              {src && (
+                <figure class="case-img-wrap reveal">
+                  <div class="case-img-frame">
+                    <img src={src} alt={cell.imageAlt || ''} loading="lazy" decoding="async" />
+                  </div>
+                  {cell.caption && (
+                    <figcaption class="case-img-meta">
+                      <span class="case-img-caption">{cell.caption}</span>
+                    </figcaption>
+                  )}
+                </figure>
+              )}
+            </div>
+          );
+        })}
+      </section>
+    );
+  }
+
+  if (block._type === 'metricsSection') {
+    const stats = block.stats || [];
+    return (
+      <section class="imp-section">
+        {(block.title || block.lead) && (
+          <div class="imp-header">
+            <div class="imp-header__left">
+              {(block.indexLabel || block.subtitle) && (
+                <div class="sec-index">
+                  {block.indexLabel && <span class="idx">{block.indexLabel}</span>}
+                  {block.subtitle && <span class="sub">{block.subtitle}</span>}
+                </div>
+              )}
+              {block.title && <h2 class="case-section-title">{block.title}</h2>}
+            </div>
+            <div class="imp-header__right">
+              {block.lead && <p class="imp__lead">{block.lead}</p>}
+            </div>
+          </div>
+        )}
+        {stats.length > 0 && (
+          <div class="imp__stats">
+            {stats.map((s: any) => (
+              <div class="imp__stat">
+                {s.tag && <span class="imp__tag">{s.tag}</span>}
+                <strong class="imp__stat-k">{s.value}</strong>
+                <p class="imp__stat-d">{s.description}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  }
+
+  if (block._type === 'beforeAfterSection') {
+    const rows = block.rows || [];
+    return (
+      <section class="imp__ba" aria-label={block.title || 'Antes e Depois'}>
+        <div class="imp__ba-head">
+          <span>{block.colTopic || 'Frente'}</span>
+          <span>{block.colBefore || 'Antes'}</span>
+          <span>{block.colAfter || 'Depois'}</span>
+        </div>
+        {rows.map((row: any) => (
+          <div class="imp__row">
+            <h3>{row.topic}</h3>
+            <p class="imp__b" data-l={block.colBefore || 'Antes'}>{row.before}</p>
+            <p class="imp__a" data-l={block.colAfter || 'Depois'}>
+              {row.badge && <span class="imp__tag">{row.badge}</span>}
+              {row.after}
+            </p>
+          </div>
+        ))}
+      </section>
+    );
+  }
+
+  if (block._type === 'decisionLogSection') {
+    const items = block.items || [];
+    return (
+      <section class="dlog-section">
+        <div class="dlog-section__left">
+          <div class="sticky-box">
+            {block.label && <span class="label">{block.label}</span>}
+            {block.title && <h2 class="dlog-section__ttl">{block.title}</h2>}
+            {block.lead && <p class="dlog-section__lead">{block.lead}</p>}
+          </div>
+        </div>
+        <div class="dlog-section__right">
+          {items.map((item: any, idx: number) => (
+            <article class="dlog__row">
+              <span class="dlog__n">{item.number || String(idx + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="dlog__t">{item.title}</h3>
+                <p class="dlog__p">{item.description}</p>
+                {item.tradeoff && (
+                  <p class="dlog__cost">
+                    <span>{item.tradeoffLabel || 'Trade-off'}</span>
+                    {item.tradeoff}
+                  </p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (block._type === 'gallerySection') {
+    const images = block.images || [];
+    return (
+      <section class="dual-grid">
+        {images.map((img: any) => {
+          const src = resolveImageUrl(img.image || img.url);
+          if (!src) return null;
+          return (
+            <div class="dual-grid__cell">
+              <figure class="case-img-wrap reveal">
+                <div class="case-img-frame">
+                  <img src={src} alt={img.alt || ''} loading="lazy" decoding="async" />
+                </div>
+                {img.caption && (
+                  <figcaption class="case-img-meta">
+                    <span class="case-img-caption">{img.caption}</span>
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          );
+        })}
+      </section>
+    );
+  }
+
+  if (block._type === 'richTextSection') {
+    return (
+      <section class="brief">
+        <div class="brief__main">
+          {block.label && <p class="label">{block.label}</p>}
+          {block.title && <h2 class="case-section-title">{block.title}</h2>}
+          {(block.paragraphs || []).map((p: string) => (
+            <p class="case-p">{p}</p>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  return null;
+})}

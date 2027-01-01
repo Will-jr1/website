@@ -1,0 +1,17 @@
+# Legacy .html redirects (Cloudflare Pages & Netlify)
+/sobre.html /sobre 301
+/4bio.html /4bio 301
+/criativos-midia.html /criativos-midia 301
+/fleury-fertilidade.html /fleury-fertilidade 301
+/infraestrutura-multimarcas.html /infraestrutura-multimarcas 301
+/rd-saude.html /rd-saude 301
+/solfacil-marketplace.html /solfacil-marketplace 301
+/typetatts.html /typetatts 301
+/en/about.html /en/about 301
+/en/4bio.html /en/4bio 301
+/en/criativos-midia.html /en/criativos-midia 301
+/en/fleury-fertilidade.html /en/fleury-fertilidade 301
+/en/infraestrutura-multimarcas.html /en/infraestrutura-multimarcas 301
+/en/rd-saude.html /en/rd-saude 301
+/en/solfacil-marketplace.html /en/solfacil-marketplace 301
+/en/typetatts.html /en/typetatts 301

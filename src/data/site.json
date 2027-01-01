@@ -1,0 +1,88 @@
+{
+  "brandName": "Will Jr.",
+  "siteUrl": "https://willjr.com",
+  "email": "hello@willjr.com",
+  "whatsappUrl": "https://wa.me/5511953949448",
+  "location": {
+    "pt": "São Paulo, Brasil",
+    "en": "São Paulo, Brazil"
+  },
+  "socialLinks": [
+    {
+      "id": "dribbble",
+      "label": "Dribbble",
+      "url": "https://dribbble.com/wils-jr"
+    },
+    {
+      "id": "behance",
+      "label": "Behance",
+      "url": "https://www.behance.net/wiljr"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Will-jr1"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/wilsjr"
+    }
+  ],
+  "pt": {
+    "langCode": "pt-BR",
+    "locale": "pt_BR",
+    "skipToContent": "Pular para o conteúdo principal",
+    "preloaderLabel": "Carregando",
+    "nav": {
+      "mainAriaLabel": "Navegação principal",
+      "socialAriaLabel": "Redes sociais",
+      "home": "Home",
+      "about": "Sobre",
+      "contact": "Contato",
+      "back": "Voltar",
+      "backToHome": "Voltar para a home"
+    },
+    "footer": {
+      "ctaLabel": "DÊ UM OI",
+      "revealPhrase": "Até a próxima"
+    },
+    "lightbox": {
+      "dialogLabel": "Visualização ampliada da imagem",
+      "closeLabel": "Fechar visualização",
+      "hint": "Clique fora ou aperte ESC para fechar"
+    },
+    "defaultSeo": {
+      "title": "Will Jr. | Brand · Systems · Ops",
+      "description": "Will Jr. · Designer multidisciplinar sênior com 15+ anos em marca, design systems, produtos digitais e creative ops para times que precisam escalar."
+    }
+  },
+  "en": {
+    "langCode": "en",
+    "locale": "en_US",
+    "skipToContent": "Skip to main content",
+    "preloaderLabel": "Loading",
+    "nav": {
+      "mainAriaLabel": "Main navigation",
+      "socialAriaLabel": "Social links",
+      "home": "Home",
+      "about": "About",
+      "contact": "Contact",
+      "back": "Back",
+      "backToHome": "Back to home"
+    },
+    "footer": {
+      "ctaLabel": "SAY HI",
+      "revealPhrase": "Thanks for visiting"
+    },
+    "lightbox": {
+      "dialogLabel": "Expanded image preview",
+      "closeLabel": "Close preview",
+      "hint": "Click outside or press ESC to close"
+    },
+    "defaultSeo": {
+      "title": "Will Jr. | Brand · Systems · Ops",
+      "description": "Will Jr. · Senior multidisciplinary designer with 15+ years across brand, design systems, digital products, and creative operations for teams that need to scale."
+    }
+  }
+}

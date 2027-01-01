@@ -1,0 +1,42 @@
+---
+import stackIcons from '@/data/stack-icons.json';
+import type { StackItem } from '@/lib/types';
+
+export interface Props {
+  title: string;
+  subtitle: string;
+  items: StackItem[];
+  sectionId?: string;
+}
+
+const { title, subtitle, items, sectionId = 'stack' } = Astro.props;
+const iconsMap = stackIcons as Record<string, string>;
+const gemSvg = `<svg class="mq__gem" viewBox="0 0 189 189" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M107.85 53.9404L134.87 54.0605L134.99 81.0703L188.95 81.1699L188.94 107.98L134.93 108.021L134.82 134.95L107.79 135.03V188.66L81.0303 189L80.8701 134.99L53.9404 134.95L53.9102 108.01H0V81.1504H53.8604L53.96 54.1201L80.9102 53.9102L80.9199 0.00976562L107.75 0L107.85 53.9404ZM81 81V108H108V81H81Z"/></svg>`;
+---
+
+<section class="stack-section" id={sectionId} aria-labelledby={`${sectionId}-heading`}>
+  <div class="brutal-sec-head">
+    <div class="brutal-sec-head__left">
+      <h2 class="brutal-sec-head__title" id={`${sectionId}-heading`}>
+        <Fragment set:html={gemSvg} />
+        {title}
+      </h2>
+    </div>
+    <span class="brutal-sec-head__sub">{subtitle}</span>
+  </div>
+  <div class="stack-grid" role="list">
+    {items.map((item) => (
+      <div class="stack-item" role="listitem">
+        <div
+          class="stack-item__icon"
+          aria-hidden="true"
+          set:html={iconsMap[item.iconKey] || iconsMap.figma}
+        />
+        <div>
+          <h3 class="stack-item__name">{item.name}</h3>
+          <p class="stack-item__role">{item.role}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

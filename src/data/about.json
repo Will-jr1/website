@@ -1,0 +1,504 @@
+{
+  "pt": {
+    "language": "pt",
+    "seo": {
+      "title": "Sobre mim | Will Jr.",
+      "description": " Comecei na tecnologia, escrevendo código front-end em agências, antes de passar pela direção de arte e pelos produtos digitais. Essa trajetó"
+    },
+    "hero": {
+      "titleLines": [
+        "Sobre",
+        "mim"
+      ],
+      "leftTag": "(Product Brand Systems)",
+      "rightTag": "(São Paulo, Brasil)"
+    },
+    "profile": {
+      "indexLabel": "(1)",
+      "sectionLabel": "(Perfil)",
+      "lead": "",
+      "paragraphs": [
+        "Comecei na tecnologia, escrevendo código front-end em agências, antes de passar pela direção de arte e pelos produtos digitais. Essa trajetória moldou a forma como opero hoje: transformo escolhas subjetivas em critérios técnicos e visuais compartilhados, conectando marca, produto e engenharia sob a mesma lógica de decisão.",
+        "Mantenho meu olhar de craft ativo na caligrafia, no lettering e em processos manuais, e combino esse repertório com a infraestrutura que faz um time escalar. Vou de design systems e tokens à criação de pipelines em Python e automações com IA para eliminar retrabalho e destravar velocidade.",
+        "Meu objetivo é simples: criar sistemas que preservam um craft exigente na escala real de produção."
+      ]
+    },
+    "trajectory": {
+      "indexLabel": "(2)",
+      "sectionLabel": "(Trajetória)",
+      "columns": [
+        {
+          "step": "01 / 2011 — 2014",
+          "title": "Front-end & Agências",
+          "jobs": [
+            {
+              "year": "2011 — 2013",
+              "company": "",
+              "role": "Desenvolvedor de Front-end",
+              "details": ""
+            },
+            {
+              "year": "2013 — 2014",
+              "company": "",
+              "role": "Desenvolvedor Web Front-end",
+              "details": ""
+            }
+          ]
+        },
+        {
+          "step": "02 / 2014 — 2018",
+          "title": "Web & Direção de Arte",
+          "jobs": [
+            {
+              "year": "2014 — 2015",
+              "company": "",
+              "role": "Diretor de Arte Jr.",
+              "details": ""
+            },
+            {
+              "year": "2015 — 2016",
+              "company": "",
+              "role": "Web Designer",
+              "details": ""
+            },
+            {
+              "year": "2017",
+              "company": "",
+              "role": "Diretor de Arte Freelancer",
+              "details": ""
+            },
+            {
+              "year": "2017 — 2018",
+              "company": "",
+              "role": "Diretor de Arte & UI Designer",
+              "details": ""
+            }
+          ]
+        },
+        {
+          "step": "03 / 2019 — 2023",
+          "title": "Produtos Digitais",
+          "jobs": [
+            {
+              "year": "2019 — 2020",
+              "company": "",
+              "role": "UI Designer",
+              "details": ""
+            },
+            {
+              "year": "2020 — 2021",
+              "company": "",
+              "role": "Product Designer",
+              "details": ""
+            },
+            {
+              "year": "2021 — 2022",
+              "company": "",
+              "role": "Product Designer",
+              "details": ""
+            },
+            {
+              "year": "2022 — 2023",
+              "company": "",
+              "role": "Product Designer",
+              "details": ""
+            }
+          ]
+        },
+        {
+          "step": "04 / 2023 — Hoje",
+          "title": "Sistemas, Craft & IA",
+          "jobs": [
+            {
+              "year": "2023 — 2025",
+              "company": "",
+              "role": "Independent Designer",
+              "details": ""
+            },
+            {
+              "year": "2025",
+              "company": "",
+              "role": "Senior Designer & Brand Systems Designer",
+              "details": ""
+            },
+            {
+              "year": "2025 — Hoje",
+              "company": "",
+              "role": "Senior Designer",
+              "details": ""
+            }
+          ]
+        }
+      ]
+    },
+    "portraitSkills": {
+      "indexLabel": "(3)",
+      "sectionLabel": "(Disciplinas de foco)",
+      "portraitSrc": "/retrato.webp",
+      "portraitAlt": "Retrato de Will Jr.",
+      "portraitCaption": "",
+      "skills": [
+        "Direção de arte",
+        "Design Systems",
+        "Visual Craft",
+        "Design Ops",
+        "Arquitetura de marca",
+        "Creative Ops",
+        "Design Engineering",
+        "Design Tokens",
+        "Automação criativa"
+      ],
+      "interestTitle": "(Áreas de interesse)",
+      "tags": [
+        "Tipografia",
+        "Python & Scripts",
+        "Motion",
+        "3D / WebGL",
+        "Shaders",
+        "Ilustração",
+        "IA aplicada"
+      ]
+    },
+    "tools": {
+      "title": "Ferramentas para cada desafio",
+      "subtitle": "Cada ferramenta entra onde faz mais sentido no processo, da ideia ao produto",
+      "items": [
+        {
+          "iconKey": "figma",
+          "name": "Figma",
+          "role": "Interfaces, sistemas e design de produto"
+        },
+        {
+          "iconKey": "illustrator",
+          "name": "Illustrator",
+          "role": "Ilustração vetorial e lettering"
+        },
+        {
+          "iconKey": "photoshop",
+          "name": "Photoshop",
+          "role": "Tratamento e edição de imagens"
+        },
+        {
+          "iconKey": "motion",
+          "name": "Figma Motion · After Effects",
+          "role": "Motion design e animação"
+        },
+        {
+          "iconKey": "figjam",
+          "name": "Sublime Text 3 · Terminal",
+          "role": "Código e automações"
+        },
+        {
+          "iconKey": "claude",
+          "name": "FigJam",
+          "role": "Co-criação e alinhamento com o time"
+        },
+        {
+          "iconKey": "terminal",
+          "name": "Claude Code",
+          "role": "Desenvolvimento"
+        },
+        {
+          "iconKey": "figma-make",
+          "name": "Figma Make",
+          "role": "Protótipos de alta fidelidade"
+        }
+      ]
+    },
+    "calligraphy": {
+      "indexLabel": "(4)",
+      "sectionLabel": "(O que faço offline)",
+      "lead": "",
+      "description": "Caligrafia, lettering e traços que não passam por nenhum sistema. É onde eu treino o olho para o que depois vira acabamento no digital.",
+      "images": [
+        {
+          "src": "/Caligrafias/38854a46471057.58593b2bad80e.webp",
+          "alt": "Caligrafia 01"
+        },
+        {
+          "src": "/Caligrafias/3a3af646471057.58593b2bb080c.webp",
+          "alt": "Caligrafia 02"
+        },
+        {
+          "src": "/Caligrafias/48fa8f46471057.58593b2bb01fe.webp",
+          "alt": "Caligrafia 03"
+        },
+        {
+          "src": "/Caligrafias/4d6a3646471057.58593b2bafc35.webp",
+          "alt": "Caligrafia 04"
+        },
+        {
+          "src": "/Caligrafias/51475746471057.58593b2bb2629.webp",
+          "alt": "Caligrafia 05"
+        },
+        {
+          "src": "/Caligrafias/775a4646471057.58593b2bb1476.webp",
+          "alt": "Caligrafia 06"
+        },
+        {
+          "src": "/Caligrafias/77db4d46471057.58593b2bac3fe.webp",
+          "alt": "Caligrafia 07"
+        },
+        {
+          "src": "/Caligrafias/da557846471057.58593b2bade0c.webp",
+          "alt": "Caligrafia 08"
+        },
+        {
+          "src": "/Caligrafias/eec8f146471057.58593b2babcec.webp",
+          "alt": "Caligrafia 09"
+        }
+      ]
+    }
+  },
+  "en": {
+    "language": "en",
+    "seo": {
+      "title": "About | Will Jr.",
+      "description": " I started in tech, writing front-end code at agencies before moving into art direction and digital products. That path shaped how I work tod"
+    },
+    "hero": {
+      "titleLines": [
+        "About",
+        "me"
+      ],
+      "leftTag": "(Product Brand Systems)",
+      "rightTag": "(São Paulo, Brazil)"
+    },
+    "profile": {
+      "indexLabel": "(1)",
+      "sectionLabel": "(Profile)",
+      "lead": "",
+      "paragraphs": [
+        "I started in tech, writing front-end code at agencies before moving into art direction and digital products. That path shaped how I work today: turning subjective choices into shared visual and technical criteria that connect brand, product, and engineering under the same decision logic.",
+        "I keep my eye for craft sharp through calligraphy, lettering, and hands-on work, and pair that sensibility with the infrastructure teams need to scale. My work spans from design systems and tokens to Python pipelines and AI automations that eliminate rework and unlock speed.",
+        "My goal is straightforward: build systems that preserve high craft at real production scale."
+      ]
+    },
+    "trajectory": {
+      "indexLabel": "(2)",
+      "sectionLabel": "(Career)",
+      "columns": [
+        {
+          "step": "01 / 2011 to 2014",
+          "title": "Front-end & Agencies",
+          "jobs": [
+            {
+              "year": "2011 to 2013",
+              "company": "",
+              "role": "Front-end Developer",
+              "details": ""
+            },
+            {
+              "year": "2013 to 2014",
+              "company": "",
+              "role": "Front-end Web Developer",
+              "details": ""
+            }
+          ]
+        },
+        {
+          "step": "02 / 2014 to 2018",
+          "title": "Web & Art Direction",
+          "jobs": [
+            {
+              "year": "2014 to 2015",
+              "company": "",
+              "role": "Junior Art Director",
+              "details": ""
+            },
+            {
+              "year": "2015 to 2016",
+              "company": "",
+              "role": "Web Designer",
+              "details": ""
+            },
+            {
+              "year": "2017",
+              "company": "",
+              "role": "Freelance Art Director",
+              "details": ""
+            },
+            {
+              "year": "2017 to 2018",
+              "company": "",
+              "role": "Art Director & UI Designer",
+              "details": ""
+            }
+          ]
+        },
+        {
+          "step": "03 / 2019 to 2023",
+          "title": "Digital Products",
+          "jobs": [
+            {
+              "year": "2019 to 2020",
+              "company": "",
+              "role": "UI Designer",
+              "details": ""
+            },
+            {
+              "year": "2020 to 2021",
+              "company": "",
+              "role": "Product Designer",
+              "details": ""
+            },
+            {
+              "year": "2021 to 2022",
+              "company": "",
+              "role": "Product Designer",
+              "details": ""
+            },
+            {
+              "year": "2022 to 2023",
+              "company": "",
+              "role": "Product Designer",
+              "details": ""
+            }
+          ]
+        },
+        {
+          "step": "04 / 2023 to Present",
+          "title": "Systems, Craft & AI",
+          "jobs": [
+            {
+              "year": "2023 to 2025",
+              "company": "",
+              "role": "Independent Designer",
+              "details": ""
+            },
+            {
+              "year": "2025",
+              "company": "",
+              "role": "Senior Designer & Brand Systems Designer",
+              "details": ""
+            },
+            {
+              "year": "2025 to Present",
+              "company": "",
+              "role": "Senior Designer",
+              "details": ""
+            }
+          ]
+        }
+      ]
+    },
+    "portraitSkills": {
+      "indexLabel": "(3)",
+      "sectionLabel": "(Core disciplines)",
+      "portraitSrc": "/retrato.webp",
+      "portraitAlt": "Portrait of Will Jr.",
+      "portraitCaption": "",
+      "skills": [
+        "Art Direction",
+        "Design Systems",
+        "Visual Craft",
+        "Design Ops",
+        "Brand Architecture",
+        "Creative Ops",
+        "Design Engineering",
+        "Design Tokens",
+        "Creative Automation"
+      ],
+      "interestTitle": "(Areas of interest)",
+      "tags": [
+        "Typography",
+        "Python & Scripts",
+        "Motion",
+        "3D / WebGL",
+        "Shaders",
+        "Illustration",
+        "Applied AI"
+      ]
+    },
+    "tools": {
+      "title": "Tools for every challenge",
+      "subtitle": "Each tool enters where it makes the most sense in the process, from idea to product",
+      "items": [
+        {
+          "iconKey": "figma",
+          "name": "Figma",
+          "role": "Interfaces, systems, and product design"
+        },
+        {
+          "iconKey": "illustrator",
+          "name": "Illustrator",
+          "role": "Vector illustration and lettering"
+        },
+        {
+          "iconKey": "photoshop",
+          "name": "Photoshop",
+          "role": "Image editing and retouching"
+        },
+        {
+          "iconKey": "motion",
+          "name": "Figma Motion · After Effects",
+          "role": "Motion design and animation"
+        },
+        {
+          "iconKey": "figjam",
+          "name": "Sublime Text 3 · Terminal",
+          "role": "Code and automation"
+        },
+        {
+          "iconKey": "claude",
+          "name": "FigJam",
+          "role": "Co-creation and team alignment"
+        },
+        {
+          "iconKey": "terminal",
+          "name": "Claude Code",
+          "role": "Development"
+        },
+        {
+          "iconKey": "figma-make",
+          "name": "Figma Make",
+          "role": "High-fidelity prototypes"
+        }
+      ]
+    },
+    "calligraphy": {
+      "indexLabel": "(4)",
+      "sectionLabel": "(What I do offline)",
+      "lead": "",
+      "description": "Calligraphy, lettering, and strokes that follow no system. It is where I train my eye for what later becomes polish in digital work.",
+      "images": [
+        {
+          "src": "/Caligrafias/38854a46471057.58593b2bad80e.webp",
+          "alt": "Calligraphy 01"
+        },
+        {
+          "src": "/Caligrafias/3a3af646471057.58593b2bb080c.webp",
+          "alt": "Calligraphy 02"
+        },
+        {
+          "src": "/Caligrafias/48fa8f46471057.58593b2bb01fe.webp",
+          "alt": "Calligraphy 03"
+        },
+        {
+          "src": "/Caligrafias/4d6a3646471057.58593b2bafc35.webp",
+          "alt": "Calligraphy 04"
+        },
+        {
+          "src": "/Caligrafias/51475746471057.58593b2bb2629.webp",
+          "alt": "Calligraphy 05"
+        },
+        {
+          "src": "/Caligrafias/775a4646471057.58593b2bb1476.webp",
+          "alt": "Calligraphy 06"
+        },
+        {
+          "src": "/Caligrafias/77db4d46471057.58593b2bac3fe.webp",
+          "alt": "Calligraphy 07"
+        },
+        {
+          "src": "/Caligrafias/da557846471057.58593b2bade0c.webp",
+          "alt": "Calligraphy 08"
+        },
+        {
+          "src": "/Caligrafias/eec8f146471057.58593b2babcec.webp",
+          "alt": "Calligraphy 09"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import CaseBlocks from '@/components/CaseBlocks.astro';
+import type { CaseStudy, Lang, SiteSettings } from '@/lib/types';
+
+export interface Props {
+  lang: Lang;
+  site: SiteSettings;
+  item: CaseStudy;
+}
+
+const { lang, site, item } = Astro.props;
+const ptPath = `/${item.slug}`;
+const enPath = `/en/${item.slug}`;
+const canonicalPath = lang === 'pt' ? ptPath : enPath;
+const baseUrl = site.siteUrl.replace(/\/$/, '');
+const isCustom = item.layoutType === 'custom';
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: item.seo.title,
+  description: item.seo.description,
+  inLanguage: site[lang].langCode,
+  url: `${baseUrl}${canonicalPath}`,
+  image: item.seo.ogImage
+    ? item.seo.ogImage.startsWith('http')
+      ? item.seo.ogImage
+      : `${baseUrl}${item.seo.ogImage}`
+    : undefined,
+  author: {
+    '@type': 'Person',
+    name: site.brandName,
+    url: baseUrl,
+  },
+};
+
+const accentStyle = item.accentColor ? `:root { --accent: ${item.accentColor}; }` : '';
+const combinedCss = [accentStyle, item.customCss || ''].filter(Boolean).join('\n');
+---
+
+<BaseLayout
+  lang={lang}
+  site={site}
+  title={item.seo.title}
+  description={item.seo.description}
+  canonicalPath={canonicalPath}
+  alternatePtPath={ptPath}
+  alternateEnPath={enPath}
+  ogType="article"
+  ogImage={item.seo.ogImage || item.card?.image}
+  ogImageAlt={item.seo.ogImageAlt || item.seo.title}
+  themeColor={isCustom ? '#0A0A0A' : '#202020'}
+  includeLenis={!isCustom}
+  includeCaseCss={!isCustom}
+  includeMonoFonts={isCustom}
+  addJsClass={!isCustom}
+  jsonLd={articleJsonLd}
+>
+  <Fragment slot="head">
+    {combinedCss && <style is:inline set:html={combinedCss} />}
+    <style is:inline>
+      .nav__lang { display: inline-flex; align-items: center; gap: 6px; padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
+      .nav__lang span { color: rgba(255, 255, 255, 0.28); font-size: 11px; }
+      .nav__lang a[aria-current] { color: #fff; }
+    </style>
+  </Fragment>
+
+  {isCustom ? (
+    <>
+      <Nav
+        lang={lang}
+        site={site}
+        mode="custom-case"
+        currentPage="case"
+        ptHref={ptPath}
+        enHref={enPath}
+        navId="main-nav"
+      />
+      <main id="main-content" class="page">
+        {item.sections && item.sections.length > 0 && <CaseBlocks blocks={item.sections} />}
+        {item.bodyHtml && <Fragment set:html={item.bodyHtml} />}
+      </main>
+      <div class="tfv-wrap" id="tfv-wrap" aria-hidden="true">
+        <div class="tfv-text" id="tfv-text" data-tfv-text={site[lang].footer.revealPhrase}></div>
+      </div>
+      {item.customJs && <script is:inline set:html={item.customJs} />}
+      <script is:inline src="/cursor.js"></script>
+    </>
+  ) : (
+    <>
+      <Nav
+        lang={lang}
+        site={site}
+        mode="case"
+        currentPage="case"
+        ptHref={ptPath}
+        enHref={enPath}
+        navId="main-nav"
+      />
+
+      <header
+        class="hero"
+        id="hero"
+        style={item.hero.fontSizeCss ? `--hero-fs:${item.hero.fontSizeCss}` : undefined}
+      >
+        <h1 class="hero__title">
+          {item.hero.titleLines.map((line) => (
+            <span class="hero__ln"><span set:html={line} /></span>
+          ))}
+        </h1>
+        <div class="hero__line" aria-hidden="true"></div>
+        {item.hero.tags?.length > 0 && (
+          <ul class="hero__tags" aria-label={lang === 'pt' ? 'Escopo do projeto' : 'Project scope'}>
+            {item.hero.tags.map((tag) => (
+              <li class="pill">{tag}</li>
+            ))}
+          </ul>
+        )}
+      </header>
+
+      <main id="main-content">
+        {(item.brief.leadHtml || item.brief.sideHtml) && (
+          <section class="brief" aria-label={lang === 'pt' ? 'Resumo do projeto' : 'Project brief'}>
+            <div class="brief__main">
+              {item.brief.mainLabel && <p class="label">{item.brief.mainLabel}</p>}
+              {item.brief.leadHtml && <p class="brief__lead" set:html={item.brief.leadHtml} />}
+              {item.brief.paragraphsHtml?.map((p) => (
+                <p class="brief__p" set:html={p} />
+              ))}
+            </div>
+            <div class="brief__side">
+              {item.brief.sideLabel && <p class="label">{item.brief.sideLabel}</p>}
+              {item.brief.sideHtml && <Fragment set:html={item.brief.sideHtml} />}
+            </div>
+          </section>
+        )}
+
+        {item.meta?.length > 0 && (
+          <dl class="meta" aria-label={lang === 'pt' ? 'Ficha técnica' : 'Project metadata'}>
+            {item.meta.map((cell) => (
+              <div class="meta__cell">
+                <dt class="label">{cell.label}</dt>
+                <dd class="meta__v" set:html={cell.valueHtml} />
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {item.sections && item.sections.length > 0 && <CaseBlocks blocks={item.sections} />}
+        {item.bodyHtml && <Fragment set:html={item.bodyHtml} />}
+      </main>
+
+      <Footer lang={lang} site={site} variant="case" />
+      <Lightbox lang={lang} site={site} />
+
+      {item.customJs && <script is:inline set:html={item.customJs} />}
+      <script is:inline src="/case.js"></script>
+      <script is:inline src="/cursor.js"></script>
+    </>
+  )}
+</BaseLayout>

@@ -1,0 +1,154 @@
+---
+import '@/styles/global.css';
+import type { Lang, SiteSettings } from '@/lib/types';
+
+export interface Props {
+  lang: Lang;
+  site: SiteSettings;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePtPath: string;
+  alternateEnPath: string;
+  ogType?: 'website' | 'article' | 'profile';
+  ogImage?: string;
+  ogImageAlt?: string;
+  themeColor?: string;
+  includeLenis?: boolean;
+  includeCaseCss?: boolean;
+  includeScriptFonts?: boolean;
+  includeMonoFonts?: boolean;
+  addJsClass?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  lang,
+  site,
+  title,
+  description,
+  canonicalPath,
+  alternatePtPath,
+  alternateEnPath,
+  ogType = 'website',
+  ogImage,
+  ogImageAlt,
+  themeColor = '#202020',
+  includeLenis = true,
+  includeCaseCss = false,
+  includeScriptFonts = false,
+  includeMonoFonts = false,
+  addJsClass = false,
+  jsonLd,
+} = Astro.props;
+
+const localeStrings = site[lang];
+const baseUrl = site.siteUrl.replace(/\/$/, '');
+const canonicalUrl = `${baseUrl}${canonicalPath}`;
+const ptUrl = `${baseUrl}${alternatePtPath}`;
+const enUrl = `${baseUrl}${alternateEnPath}`;
+const resolvedOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : `${baseUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
+  : undefined;
+
+const faviconHref =
+  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20189%20189'%3E%3Crect%20width='189'%20height='189'%20fill='%23202020'/%3E%3Cpath%20fill='%23fff'%20fill-rule='evenodd'%20d='M107.85%2053.9404L134.87%2054.0605L134.99%2081.0703L188.95%2081.1699L188.94%20107.98L134.93%20108.021L134.82%20134.95L107.79%20135.03V188.66L81.0303%20189L80.8701%20134.99L53.9404%20134.95L53.9102%20108.01H0V81.1504H53.8604L53.96%2054.1201L80.9102%2053.9102L80.9199%200.00976562L107.75%200L107.85%2053.9404ZM81%2081V108H108V81H81Z'/%3E%3C/svg%3E";
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${baseUrl}/#person`,
+      name: site.brandName,
+      url: baseUrl,
+      email: `mailto:${site.email}`,
+      jobTitle:
+        lang === 'pt'
+          ? 'Designer Multidisciplinar Sênior — Brand, Systems & Creative Ops'
+          : 'Senior Multidisciplinary Designer — Brand, Systems & Creative Ops',
+      sameAs: site.socialLinks.map((s) => s.url),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${baseUrl}/#website`,
+      url: baseUrl,
+      name: site.brandName,
+      inLanguage: ['pt-BR', 'en'],
+      author: { '@id': `${baseUrl}/#person` },
+    },
+  ],
+};
+
+const structuredData = jsonLd || defaultJsonLd;
+---
+
+<!doctype html>
+<html lang={localeStrings.langCode}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={themeColor} />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ptUrl} />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={localeStrings.locale} />
+    <meta property="og:locale:alternate" content={lang === 'pt' ? 'en_US' : 'pt_BR'} />
+    <meta property="og:site_name" content={site.brandName} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+    {resolvedOgImage && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {includeScriptFonts ? (
+      <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800;900&family=Roboto+Condensed:wght@800;900&family=Miss+Fajardose&family=Instrument+Serif:ital@1&display=swap"
+        rel="stylesheet"
+      />
+    ) : (
+      <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300&family=Roboto+Condensed:wght@700;900&family=Instrument+Serif:ital@1&display=swap"
+        rel="stylesheet"
+      />
+    )}
+    {includeMonoFonts && (
+      <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    )}
+
+    {includeLenis && (
+      <script is:inline src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+    )}
+    {addJsClass && <script is:inline>document.documentElement.classList.add('js');</script>}
+    {includeCaseCss && <link rel="stylesheet" href="/case.css" />}
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{localeStrings.skipToContent}</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "willjr-portfolio",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Will Jr. — Brand · Systems · Ops. Portfolio estático em Astro integrado ao Sanity CMS.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "studio:dev": "npm --prefix studio run dev",
+    "studio:build": "npm --prefix studio run build",
+    "studio:deploy": "npm --prefix studio run deploy",
+    "sanity:seed": "node scripts/seed-sanity.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@sanity/client": "^6.28.4",
+    "@sanity/image-url": "^1.1.0",
+    "astro": "^5.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.2"
+  }
+}

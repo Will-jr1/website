@@ -1,0 +1,8 @@
+---
+import HomeView from '@/components/HomeView.astro';
+import { getHomeData, getSiteSettings } from '@/lib/content';
+
+const [site, data] = await Promise.all([getSiteSettings(), getHomeData('en')]);
+---
+
+<HomeView lang="en" site={site} data={data} />
