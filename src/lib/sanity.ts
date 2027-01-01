@@ -4,7 +4,7 @@ import imageUrlBuilder from '@sanity/image-url';
 const projectId =
   import.meta.env.PUBLIC_SANITY_PROJECT_ID ||
   process.env.PUBLIC_SANITY_PROJECT_ID ||
-  '';
+  'wcm104zj';
 const dataset =
   import.meta.env.PUBLIC_SANITY_DATASET ||
   process.env.PUBLIC_SANITY_DATASET ||
@@ -27,7 +27,8 @@ export const sanityClient: SanityClient | null = isSanityConfigured()
       projectId,
       dataset,
       apiVersion,
-      useCdn: !token,
+      useCdn: false,
+      perspective: 'published',
       token,
     })
   : null;

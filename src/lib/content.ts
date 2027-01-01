@@ -5,14 +5,23 @@ import casesFallback from '@/data/cases.json';
 import { sanityClient, isSanityConfigured, resolveImageUrl } from './sanity';
 import type { SiteSettings, HomeData, AboutData, CaseStudy, Lang } from './types';
 
+const queryCache = new Map<string, Promise<unknown>>();
+
 async function safeQuery<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
   if (!isSanityConfigured() || !sanityClient) return null;
-  try {
-    return await sanityClient.fetch<T>(query, params);
-  } catch (err) {
-    console.warn('[Sanity] Query failed, using local fallback:', (err as Error).message);
-    return null;
+  const cacheKey = `${query}::${JSON.stringify(params)}`;
+  if (queryCache.has(cacheKey)) {
+    return queryCache.get(cacheKey) as Promise<T | null>;
   }
+  const req = sanityClient
+    .fetch<T>(query, params)
+    .catch((err: Error) => {
+      console.warn('[Sanity] Query failed, using local fallback:', err.message);
+      queryCache.delete(cacheKey);
+      return null;
+    });
+  queryCache.set(cacheKey, req);
+  return req;
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
