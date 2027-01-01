@@ -1,6 +1,4 @@
 ---
-import preloaderSvg from '@/data/preloader-svg.txt?raw';
-
 export interface Props {
   label: string;
 }
@@ -10,74 +8,739 @@ const { label } = Astro.props;
 
 <div
   id="preloader"
+  class="wjr-pre"
   aria-hidden="true"
-  style="position:fixed;inset:0;z-index:99999;background:#202020;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:32px;transition:opacity 0.6s ease,visibility 0.6s ease"
+  data-label={label}
 >
-  <div
-    id="pre-logo"
-    style="display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;transform:translateY(12px);transition:opacity 0.7s ease,transform 0.7s ease"
-  >
-    <div style="width:clamp(64px,7vw,88px);line-height:0" set:html={preloaderSvg} />
-    <span
-      style="font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:clamp(13px,1.3vw,16px);color:#fff;letter-spacing:0.3em;text-transform:uppercase;padding-left:0.3em"
-    >
-      {label}
-    </span>
-  </div>
-  <div style="width:220px;height:2px;background:#333;border-radius:2px;overflow:hidden">
-    <div
-      id="pre-bar"
-      style="height:100%;width:0%;background:#fff;border-radius:2px;transition:width 0.05s linear"
-    ></div>
-  </div>
-  <div
-    id="pre-pct"
-    style="font-family:'Roboto Condensed',sans-serif;font-size:11px;letter-spacing:0.25em;color:#555;text-transform:uppercase"
-  >
-    0%
+  <canvas id="wjr-pre-curtain" class="wjr-pre__curtain"></canvas>
+
+  <div class="wjr-pre__inner" id="wjr-pre-inner">
+    <div class="wjr-pre__stage">
+      <canvas id="wjr-pre-canvas" class="wjr-pre__canvas"></canvas>
+    </div>
+
+    <div class="wjr-pre__hud">
+      <div class="wjr-pre__word-wrap">
+        <span class="wjr-pre__word" id="wjr-pre-word">SYSTEMS</span>
+      </div>
+
+      <div class="wjr-pre__bar" id="wjr-pre-bar" aria-hidden="true">
+        {Array.from({ length: 15 }).map(() => (
+          <span class="wjr-pre__seg"></span>
+        ))}
+      </div>
+
+      <div class="wjr-pre__meta">
+        <span class="wjr-pre__lbl">{label}</span>
+        <span class="wjr-pre__pct" id="wjr-pre-pct">00%</span>
+      </div>
+    </div>
   </div>
 </div>
 
 <style is:inline>
-  #preloader.done {
-    opacity: 0;
-    visibility: hidden;
+  .wjr-pre {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #202020;
+    user-select: none;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .wjr-pre.is-exiting {
+    background: transparent;
     pointer-events: none;
+  }
+
+  .wjr-pre__curtain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  .wjr-pre__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(22px, 3vh, 34px);
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .wjr-pre.is-ready .wjr-pre__inner {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .wjr-pre.is-exiting .wjr-pre__inner {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.24s cubic-bezier(0.7, 0, 0.84, 0),
+                transform 0.28s cubic-bezier(0.7, 0, 0.84, 0);
+  }
+
+  .wjr-pre__stage {
+    position: relative;
+    width: clamp(168px, 26vmin, 232px);
+    height: clamp(168px, 26vmin, 232px);
+  }
+
+  .wjr-pre__canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .wjr-pre__hud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: clamp(180px, 26vmin, 232px);
+  }
+
+  .wjr-pre__word-wrap {
+    height: 18px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wjr-pre__word {
+    display: inline-block;
+    font-family: 'Roboto Condensed', Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
+    text-transform: uppercase;
+    color: #ffffff;
+    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  }
+
+  .wjr-pre__word.is-swap {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+
+  .wjr-pre__bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 4px;
+  }
+
+  .wjr-pre__seg {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    transition: background 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .wjr-pre__seg.is-on {
+    background: #ffffff;
+    transform: scaleY(1.25);
+  }
+
+  .wjr-pre__meta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Roboto', Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wjr-pre__pct {
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wjr-pre {
+      display: none !important;
+    }
   }
 </style>
 
 <script is:inline>
   (function () {
-    var el = document.getElementById('pre-logo');
-    if (el) {
-      setTimeout(function () {
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
-      }, 150);
-    }
-    var bar = document.getElementById('pre-bar');
-    var pct = document.getElementById('pre-pct');
-    var pre = document.getElementById('preloader');
-    var cur = 0;
-    var iv = setInterval(function () {
-      cur = Math.min(cur + (90 - cur) * 0.08, 90);
-      if (bar) bar.style.width = cur + '%';
-      if (pct) pct.textContent = Math.round(cur) + '%';
-    }, 50);
+    var root = document.getElementById('preloader');
+    if (!root) return;
 
-    function finish() {
-      clearInterval(iv);
-      if (bar) bar.style.width = '100%';
-      if (pct) pct.textContent = '100%';
-      setTimeout(function () {
-        if (pre) pre.classList.add('done');
-        setTimeout(function () {
-          if (pre) pre.remove();
-        }, 700);
-      }, 300);
+    // Respect reduced motion immediately
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.remove();
+      return;
     }
 
-    if (document.readyState === 'complete') finish();
-    else window.addEventListener('load', finish);
+    var canvas = document.getElementById('wjr-pre-canvas');
+    var curtain = document.getElementById('wjr-pre-curtain');
+    var wordEl = document.getElementById('wjr-pre-word');
+    var pctEl = document.getElementById('wjr-pre-pct');
+    var segs = Array.prototype.slice.call(document.querySelectorAll('.wjr-pre__seg'));
+    if (!canvas || !curtain) return;
+
+    var ctx = canvas.getContext('2d');
+    var cCtx = curtain.getContext('2d');
+
+    /* =====================================================================
+       1. PIXEL GLYPH MATRICES (15x15) — rooted in Will Jr.'s brand icons
+          0: Brand Gem (favicon / mq__gem)
+          1: Living Pixel Eye (cursor eye — blinks & tracks mouse!)
+          2: Pixel Smiley (cursor.svg — cheeky wink!)
+       ===================================================================== */
+    var GRID = 15;
+    var RAW_GLYPHS = [
+      {
+        word: 'SYSTEMS',
+        rows: [
+          '......###......',
+          '......###......',
+          '......###......',
+          '......###......',
+          '....#######....',
+          '....#######....',
+          '######...######',
+          '######...######',
+          '######...######',
+          '....#######....',
+          '....#######....',
+          '......###......',
+          '......###......',
+          '......###......',
+          '......###......',
+        ],
+      },
+      {
+        word: 'CRAFT',
+        eye: true,
+        rows: [
+          '...............',
+          '...............',
+          '.....#####.....',
+          '...##.....##...',
+          '..#.........#..',
+          '.#...........#.',
+          '#.............#',
+          '#.............#',
+          '#.............#',
+          '.#...........#.',
+          '..#.........#..',
+          '...##.....##...',
+          '.....#####.....',
+          '...............',
+          '...............',
+        ],
+      },
+      {
+        word: 'BRAND',
+        smiley: true,
+        rows: [
+          '....#######....',
+          '..##.......##..',
+          '.#...........#.',
+          '.#...........#.',
+          '#.............#',
+          '#...##...##...#',
+          '#...##...##...#',
+          '#.............#',
+          '#.............#',
+          '#..#.......#..#',
+          '#...#######...#',
+          '.#...........#.',
+          '.#...........#.',
+          '..##.......##..',
+          '....#######....',
+        ],
+      },
+    ];
+
+    function parseMatrix(rows) {
+      var pts = [];
+      for (var y = 0; y < GRID; y++) {
+        var row = rows[y] || '';
+        for (var x = 0; x < GRID; x++) {
+          if (row[x] === '#') pts.push({ x: x, y: y });
+        }
+      }
+      // Sort by angle + radius from center so morph flows in sculpted currents
+      var cx = (GRID - 1) / 2;
+      var cy = (GRID - 1) / 2;
+      pts.sort(function (a, b) {
+        var angA = Math.atan2(a.y - cy, a.x - cx);
+        var angB = Math.atan2(b.y - cy, b.x - cx);
+        if (Math.abs(angA - angB) > 0.18) return angA - angB;
+        var rA = Math.hypot(a.x - cx, a.y - cy);
+        var rB = Math.hypot(b.x - cx, b.y - cy);
+        return rA - rB;
+      });
+      return pts;
+    }
+
+    var GLYPHS = RAW_GLYPHS.map(function (g) {
+      return {
+        word: g.word,
+        eye: !!g.eye,
+        smiley: !!g.smiley,
+        pts: parseMatrix(g.rows),
+      };
+    });
+
+    // Deterministic hash for subtle arc curvature (never Math.random)
+    function hash(n) {
+      var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    // Easing toolkit (from animation-principles)
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function easeOutExpo(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+    function easeOutBack(t) {
+      var c1 = 1.45;
+      var c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+    function easeInCubic(t) { return t * t * t; }
+    function easeInOutQuad(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+    /* =====================================================================
+       2. PARTICLE POOL (fixed count = max glyph pixels)
+       ===================================================================== */
+    var MAX_PTS = 0;
+    GLYPHS.forEach(function (g) { if (g.pts.length > MAX_PTS) MAX_PTS = g.pts.length; });
+
+    var particles = [];
+    var center = (GRID - 1) / 2;
+    for (var i = 0; i < MAX_PTS; i++) {
+      var target0 = GLYPHS[0].pts[i % GLYPHS[0].pts.length];
+      var dist0 = Math.hypot(target0.x - center, target0.y - center) / 10;
+      particles.push({
+        sx: center,
+        sy: center,
+        tx: target0.x,
+        ty: target0.y,
+        activeFrom: true,
+        activeTo: i < GLYPHS[0].pts.length,
+        delay: dist0 * 0.28,
+        arcDir: (hash(i + 1) - 0.5) * 3.4,
+        seed: hash(i * 3.1 + 7),
+      });
+    }
+
+    function assignMorph(fromIdx, toIdx) {
+      var fromPts = GLYPHS[fromIdx].pts;
+      var toPts = GLYPHS[toIdx].pts;
+      for (var i = 0; i < MAX_PTS; i++) {
+        var p = particles[i];
+        var fp = fromPts[i % fromPts.length];
+        var tp = toPts[i % toPts.length];
+        p.sx = fp.x;
+        p.sy = fp.y;
+        p.tx = tp.x;
+        p.ty = tp.y;
+        p.activeFrom = i < fromPts.length;
+        p.activeTo = i < toPts.length;
+        var dist = Math.hypot(tp.x - center, tp.y - center) / 10;
+        p.delay = clamp01(dist * 0.24 + p.seed * 0.08);
+        p.arcDir = (hash(i * 11 + toIdx * 29) - 0.5) * 3.6;
+      }
+    }
+
+    /* =====================================================================
+       3. INTERACTIVITY (eye tracks cursor + click to skip after 1st beat)
+       ===================================================================== */
+    var mouseNormX = 0;
+    var mouseNormY = 0;
+    var mouseMoved = false;
+    function onPointerMove(e) {
+      mouseMoved = true;
+      mouseNormX = ((e.clientX / window.innerWidth) - 0.5) * 2;
+      mouseNormY = ((e.clientY / window.innerHeight) - 0.5) * 2;
+    }
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    var userSkipped = false;
+    root.addEventListener('click', function () {
+      if (elapsed > 650) userSkipped = true;
+    });
+
+    /* =====================================================================
+       4. CANVAS SIZING (Retina DPR crisp pixels)
+       ===================================================================== */
+    var stageW = 200;
+    var stageH = 200;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var rect = canvas.getBoundingClientRect();
+      stageW = rect.width || 200;
+      stageH = rect.height || 200;
+      canvas.width = Math.round(stageW * dpr);
+      canvas.height = Math.round(stageH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      curtain.width = Math.round(window.innerWidth * dpr);
+      curtain.height = Math.round(window.innerHeight * dpr);
+      cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    /* =====================================================================
+       5. TIMELINE CHOREOGRAPHY
+          - Intro radial snap into Gem (0 → 480ms), hold (480 → 820ms)
+          - Morph Gem → Eye (820 → 1360ms), hold + glance + blink (1360 → 2050ms)
+          - Morph Eye → Smiley (2050 → 2540ms), hold + cheeky wink (2540 → 2960ms)
+          - If repeat visit in same tab: snappy 1.5s exit after Eye blink!
+          - Curtain Pixel Shutter Wipe (520ms) -> clean removal!
+       ===================================================================== */
+    var isRepeatVisit = false;
+    try {
+      isRepeatVisit = sessionStorage.getItem('wjr_pre_seen') === '1';
+      sessionStorage.setItem('wjr_pre_seen', '1');
+    } catch (_) {}
+
+    var MIN_DURATION = isRepeatVisit ? 2150 : 3150;
+    var pageLoaded = document.readyState === 'complete';
+    if (!pageLoaded) {
+      window.addEventListener('load', function () { pageLoaded = true; });
+    }
+
+    var startTime = performance.now();
+    var elapsed = 0;
+    var currentGlyph = 0;
+    var morphStart = 0;
+    var morphDuration = 460;
+    var inIntro = true;
+    var exiting = false;
+    var exitStart = 0;
+    var EXIT_DURATION = 520;
+    var lastWord = 'SYSTEMS';
+    var lastSegCount = -1;
+    var rafId = null;
+
+    // Trigger HUD entrance
+    requestAnimationFrame(function () {
+      root.classList.add('is-ready');
+    });
+
+    function setWord(next) {
+      if (!wordEl || next === lastWord) return;
+      lastWord = next;
+      wordEl.classList.add('is-swap');
+      setTimeout(function () {
+        if (!wordEl) return;
+        wordEl.textContent = next;
+        wordEl.classList.remove('is-swap');
+      }, 140);
+    }
+
+    function updateProgress(pct) {
+      var clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      if (pctEl) pctEl.textContent = (clamped < 10 ? '0' : '') + clamped + '%';
+      var lit = Math.round((clamped / 100) * segs.length);
+      if (lit !== lastSegCount) {
+        lastSegCount = lit;
+        for (var i = 0; i < segs.length; i++) {
+          if (i < lit) segs[i].classList.add('is-on');
+          else segs[i].classList.remove('is-on');
+        }
+      }
+    }
+
+    // Draw full-screen pixel shutter wipe on exit
+    function drawCurtain(progress) {
+      var W = window.innerWidth;
+      var H = window.innerHeight;
+      cCtx.clearRect(0, 0, W, H);
+      if (progress <= 0) {
+        cCtx.fillStyle = '#202020';
+        cCtx.fillRect(0, 0, W, H);
+        return;
+      }
+      var cols = W < 640 ? 10 : 18;
+      var tile = Math.ceil(W / cols);
+      var rows = Math.ceil(H / tile);
+      var midC = (cols - 1) / 2;
+      var midR = (rows - 1) / 2;
+      var maxDist = Math.hypot(midC, midR) || 1;
+
+      cCtx.fillStyle = '#202020';
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          // Radial wave outward from center emblem
+          var dist = Math.hypot(c - midC, r - midR) / maxDist;
+          var delay = dist * 0.42;
+          var localT = clamp01((progress - delay) / (1 - 0.42));
+          var shrink = easeInCubic(localT);
+          var size = (1 - shrink) * (tile + 1);
+          if (size > 0.5) {
+            var ox = c * tile + (tile - size) * 0.5;
+            var oy = r * tile + (tile - size) * 0.5;
+            cCtx.fillRect(ox, oy, size, size);
+          }
+        }
+      }
+    }
+
+    function drawStage(now) {
+      var pad = 14;
+      var inner = Math.min(stageW, stageH) - pad * 2;
+      var cell = inner / GRID;
+      var gap = Math.max(1.5, cell * 0.14);
+      var pxSize = cell - gap;
+      var originX = (stageW - inner) * 0.5;
+      var originY = (stageH - inner) * 0.5;
+
+      ctx.clearRect(0, 0, stageW, stageH);
+
+      // 1. Ambient Layer: faint architectural Swiss blueprint grid & corner crosshairs
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.055)';
+      for (var gy = 0; gy < GRID; gy++) {
+        for (var gx = 0; gx < GRID; gx++) {
+          var cx0 = originX + gx * cell + cell * 0.5;
+          var cy0 = originY + gy * cell + cell * 0.5;
+          ctx.fillRect(Math.round(cx0) - 0.5, Math.round(cy0) - 0.5, 1, 1);
+        }
+      }
+
+      // Corner registration brackets (static anchor)
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.lineWidth = 1;
+      var bLen = 8;
+      var bx0 = originX - 6;
+      var by0 = originY - 6;
+      var bx1 = originX + inner + 6;
+      var by1 = originY + inner + 6;
+      ctx.beginPath();
+      ctx.moveTo(bx0, by0 + bLen); ctx.lineTo(bx0, by0); ctx.lineTo(bx0 + bLen, by0);
+      ctx.moveTo(bx1 - bLen, by0); ctx.lineTo(bx1, by0); ctx.lineTo(bx1, by0 + bLen);
+      ctx.moveTo(bx0, by1 - bLen); ctx.lineTo(bx0, by1); ctx.lineTo(bx0 + bLen, by1);
+      ctx.moveTo(bx1 - bLen, by1); ctx.lineTo(bx1, by1); ctx.lineTo(bx1, by1 - bLen);
+      ctx.stroke();
+
+      // 2. Primary Layer: Choreographed Pixel Particles
+      var morphRaw = clamp01((now - morphStart) / morphDuration);
+      var holdTime = Math.max(0, now - (morphStart + morphDuration));
+      var g = GLYPHS[currentGlyph];
+
+      // Subtle eye blink factor (blinks right after glancing left -> right -> center)
+      var blinkAmount = 0;
+      if (g.eye && !inIntro && morphRaw >= 1) {
+        var bCycle = holdTime % 1600;
+        if (bCycle > 560 && bCycle < 710) {
+          var bt = (bCycle - 560) / 150;
+          blinkAmount = Math.sin(bt * Math.PI);
+        }
+      }
+
+      // Subtle cheeky right-eye wink during Smiley hold
+      var winkActive = false;
+      if (g.smiley && !inIntro && morphRaw >= 1) {
+        var wCycle = holdTime % 1400;
+        if (wCycle > 140 && wCycle < 320) winkActive = true;
+      }
+
+      for (var i = 0; i < MAX_PTS; i++) {
+        var p = particles[i];
+        var x, y, scale = 1, alpha = 1;
+
+        if (inIntro) {
+          var it = clamp01((morphRaw - p.delay) / (1 - p.delay));
+          var e = easeOutBack(it);
+          x = center + (p.tx - center) * e;
+          y = center + (p.ty - center) * e;
+          scale = clamp01(it * 1.6);
+          alpha = p.activeTo ? clamp01(it * 2.2) : 0;
+        } else {
+          // Anticipation squeeze (0..0.14) -> Staggered curved arc (0.14..1.0)
+          if (morphRaw < 0.14) {
+            var ant = easeInOutQuad(morphRaw / 0.14);
+            x = p.sx + (center - p.sx) * 0.08 * ant;
+            y = p.sy + (center - p.sy) * 0.08 * ant;
+            scale = 1 - 0.1 * ant;
+            alpha = p.activeFrom ? 1 : 0;
+          } else {
+            var bodyRaw = (morphRaw - 0.14) / 0.86;
+            var localT = clamp01((bodyRaw - p.delay) / Math.max(0.25, 1 - p.delay));
+            var te = easeOutExpo(localT);
+
+            // Start from squeezed anticipation point
+            var ax = p.sx + (center - p.sx) * 0.08;
+            var ay = p.sy + (center - p.sy) * 0.08;
+            // Perpendicular arc control point
+            var mx = (ax + p.tx) * 0.5;
+            var my = (ay + p.ty) * 0.5;
+            var dx = p.tx - ax;
+            var dy = p.ty - ay;
+            var len = Math.hypot(dx, dy) || 1;
+            var nx = -dy / len;
+            var ny = dx / len;
+            var cpx = mx + nx * p.arcDir;
+            var cpy = my + ny * p.arcDir;
+
+            var inv = 1 - te;
+            x = inv * inv * ax + 2 * inv * te * cpx + te * te * p.tx;
+            y = inv * inv * ay + 2 * inv * te * cpy + te * te * p.ty;
+
+            // Landing pop + subtle 1px blueprint lock echo on target cell
+            if (localT > 0.76 && localT < 1 && p.activeTo) {
+              var snapT = (localT - 0.76) / 0.24;
+              scale = 1 + Math.sin(snapT * Math.PI) * 0.14;
+              var ghostAlpha = (1 - snapT) * 0.35;
+              ctx.globalAlpha = ghostAlpha;
+              ctx.strokeStyle = '#FFFFFF';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(
+                originX + p.tx * cell + 0.5,
+                originY + p.ty * cell + 0.5,
+                cell - 1,
+                cell - 1
+              );
+            }
+            if (!p.activeTo) {
+              alpha = 1 - easeOutExpo(localT);
+              scale = 1 - localT * 0.5;
+            } else if (!p.activeFrom) {
+              alpha = easeOutExpo(localT);
+              scale = 0.4 + 0.6 * easeOutBack(localT);
+            }
+          }
+        }
+
+        if (alpha <= 0.01) continue;
+
+        // Eye blink eyelid compression
+        if (blinkAmount > 0 && g.eye && p.activeTo) {
+          y = 7 + (y - 7) * (1 - blinkAmount * 0.92);
+        }
+
+        // Smiley cheeky wink (hide upper pixel of right eye at x=9..10, y=5)
+        if (winkActive && g.smiley && p.activeTo && p.ty === 5 && (p.tx === 9 || p.tx === 10)) {
+          continue;
+        }
+
+        var drawS = pxSize * scale;
+        var px = originX + x * cell + (cell - drawS) * 0.5;
+        var py = originY + y * cell + (cell - drawS) * 0.5;
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(px, py, drawS, drawS);
+      }
+
+      // 3. Living Pixel Pupil inside Eye (glances & tracks mouse!)
+      if (g.eye && !inIntro) {
+        var pupilAppear = clamp01((morphRaw - 0.55) / 0.45);
+        if (pupilAppear > 0.01) {
+          var lookX = 0;
+          var lookY = 0;
+          if (mouseMoved) {
+            lookX = Math.max(-2, Math.min(2, Math.round(mouseNormX * 2.2)));
+            lookY = Math.max(-1, Math.min(1, Math.round(mouseNormY * 1.2)));
+          } else {
+            // Choreographed curious glance: left -> right -> center
+            if (holdTime < 220) lookX = -1.5 * easeOutExpo(holdTime / 220);
+            else if (holdTime < 540) lookX = -1.5 + 3.0 * easeInOutQuad((holdTime - 220) / 320);
+            else lookX = 1.5 * (1 - easeOutExpo(clamp01((holdTime - 540) / 220)));
+          }
+          var pScale = easeOutBack(pupilAppear) * (1 - blinkAmount * 0.95);
+          if (pScale > 0.05) {
+            ctx.globalAlpha = pupilAppear;
+            ctx.fillStyle = '#FFFFFF';
+            for (var pyOff = -1; pyOff <= 1; pyOff++) {
+              for (var pxOff = -1; pxOff <= 1; pxOff++) {
+                // Hollow 1-pixel glint at top-right of pupil for extra personality
+                if (pxOff === 1 && pyOff === -1) continue;
+                var cellX = 7 + lookX + pxOff;
+                var cellY = 7 + lookY * 0.6 + pyOff;
+                var s = pxSize * pScale;
+                ctx.fillRect(
+                  originX + cellX * cell + (cell - s) * 0.5,
+                  originY + cellY * cell + (cell - s) * 0.5,
+                  s,
+                  s
+                );
+              }
+            }
+          }
+        }
+      }
+
+      ctx.globalAlpha = 1;
+    }
+
+    // Timeline choreography schedule
+    var nextSwapAt = 820;
+    function tick(now) {
+      elapsed = now - startTime;
+
+      if (!exiting) {
+        // Trigger scheduled glyph morphs
+        if (elapsed >= nextSwapAt) {
+          inIntro = false;
+          var nextIdx = (currentGlyph + 1) % GLYPHS.length;
+          assignMorph(currentGlyph, nextIdx);
+          currentGlyph = nextIdx;
+          morphStart = now;
+          morphDuration = 520;
+          setWord(GLYPHS[currentGlyph].word);
+          // Give the Eye a longer hold so the viewer sees the glance + blink!
+          nextSwapAt = elapsed + (GLYPHS[currentGlyph].eye ? 1400 : 1020);
+        }
+
+        // Smooth progress toward 100%
+        var timePct = (elapsed / MIN_DURATION) * 100;
+        var cap = pageLoaded ? 100 : 92;
+        updateProgress(Math.min(cap, timePct));
+
+        drawCurtain(0);
+        drawStage(now);
+
+        // Ready to exit?
+        if ((pageLoaded && elapsed >= MIN_DURATION) || (pageLoaded && userSkipped)) {
+          updateProgress(100);
+          exiting = true;
+          exitStart = now;
+          root.classList.add('is-exiting');
+        }
+      } else {
+        var exitT = clamp01((now - exitStart) / EXIT_DURATION);
+        drawCurtain(exitT);
+        if (exitT >= 1) {
+          cleanup();
+          return;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function cleanup() {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onPointerMove);
+      if (root && root.parentNode) root.parentNode.removeChild(root);
+    }
+
+    rafId = requestAnimationFrame(tick);
   })();
 </script>
