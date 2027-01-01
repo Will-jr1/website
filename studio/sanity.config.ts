@@ -6,7 +6,7 @@ import { deskStructure } from './structure';
 const projectId =
   process.env.SANITY_STUDIO_PROJECT_ID ||
   process.env.PUBLIC_SANITY_PROJECT_ID ||
-  'your-project-id';
+  'wcm104zj';
 const dataset =
   process.env.SANITY_STUDIO_DATASET ||
   process.env.PUBLIC_SANITY_DATASET ||
