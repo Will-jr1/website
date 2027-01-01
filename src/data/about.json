@@ -3,7 +3,7 @@
     "language": "pt",
     "seo": {
       "title": "Sobre mim | Will Jr.",
-      "description": " Comecei na tecnologia, escrevendo código front-end em agências, antes de passar pela direção de arte e pelos produtos digitais. Essa trajetó"
+      "description": "Arquitetura de sistemas com rigor de craft. Comecei na tecnologia, escrevendo código front-end em agências, antes de passar pela direção de arte e pelos produtos digitais. Essa trajetó"
     },
     "hero": {
       "titleLines": [
@@ -16,7 +16,7 @@
     "profile": {
       "indexLabel": "(1)",
       "sectionLabel": "(Perfil)",
-      "lead": "",
+      "lead": "Arquitetura de sistemas com rigor de craft.",
       "paragraphs": [
         "Comecei na tecnologia, escrevendo código front-end em agências, antes de passar pela direção de arte e pelos produtos digitais. Essa trajetória moldou a forma como opero hoje: transformo escolhas subjetivas em critérios técnicos e visuais compartilhados, conectando marca, produto e engenharia sob a mesma lógica de decisão.",
         "Mantenho meu olhar de craft ativo na caligrafia, no lettering e em processos manuais, e combino esse repertório com a infraestrutura que faz um time escalar. Vou de design systems e tokens à criação de pipelines em Python e automações com IA para eliminar retrabalho e destravar velocidade.",
@@ -33,15 +33,15 @@
           "jobs": [
             {
               "year": "2011 — 2013",
-              "company": "",
+              "company": "WM19",
               "role": "Desenvolvedor de Front-end",
-              "details": ""
+              "details": "Início da trajetória em agências atuando no desenvolvimento e estruturação de código front-end para projetos web."
             },
             {
               "year": "2013 — 2014",
-              "company": "",
+              "company": "Savages.in",
               "role": "Desenvolvedor Web Front-end",
-              "details": ""
+              "details": "Implementação técnica de interfaces web e consolidação da base de código que mais tarde guiaria a transição para design."
             }
           ]
         },
@@ -51,27 +51,27 @@
           "jobs": [
             {
               "year": "2014 — 2015",
-              "company": "",
+              "company": "True :: Strategy HUB",
               "role": "Diretor de Arte Jr.",
-              "details": ""
+              "details": "Migração oficial para a área criativa, atuando em direção de arte e desdobramento visual de campanhas."
             },
             {
               "year": "2015 — 2016",
-              "company": "",
+              "company": "Ateliê de Propaganda",
               "role": "Web Designer",
-              "details": ""
+              "details": "Criação de interfaces web e peças digitais para contas como Lenovo, Philips, AOC, Roca e Cadernos Jandaia."
             },
             {
               "year": "2017",
-              "company": "",
+              "company": "Agência Joe's",
               "role": "Diretor de Arte Freelancer",
-              "details": ""
+              "details": "Projetos pontuais de direção de arte e criação visual para marcas como Ibis Hotels, Royal Canin e Novo Nordisk."
             },
             {
               "year": "2017 — 2018",
-              "company": "",
+              "company": "FOR RESULTS",
               "role": "Diretor de Arte & UI Designer",
-              "details": ""
+              "details": "Direção de arte para clientes como Raia Drogasil, Kiabi, 4Bio, Wiley e Phonak, evoluindo para alocação em UI com foco em KPIs de e-commerce, UI Kits e styleguides."
             }
           ]
         },
@@ -81,27 +81,27 @@
           "jobs": [
             {
               "year": "2019 — 2020",
-              "company": "",
+              "company": "RD Saúde (Raia Drogasil)",
               "role": "UI Designer",
-              "details": ""
+              "details": "Padronização de interfaces e criação de novos componentes para e-commerce, incluindo o design de icon set e o redesign mobile da home da Droga Raia."
             },
             {
               "year": "2020 — 2021",
-              "company": "",
+              "company": "UOL",
               "role": "Product Designer",
-              "details": ""
+              "details": "Evolução contínua das plataformas B2B de mídia paga UOL Ads e Dynad, conduzindo pesquisas quanti/quali, análises via Google Analytics e Hotjar e facilitação de workshops."
             },
             {
               "year": "2021 — 2022",
-              "company": "",
+              "company": "Grupo Fleury",
               "role": "Product Designer",
-              "details": ""
+              "details": "Atuação em squad de novos negócios no pós-lançamento do produto digital de agendamento online para tratamentos de fertilidade e redesign do FAQ de todos os produtos do grupo."
             },
             {
               "year": "2022 — 2023",
-              "company": "",
+              "company": "Solfácil",
               "role": "Product Designer",
-              "details": ""
+              "details": "Melhoria contínua no Marketplace B2B (Loja Solfácil), projetando um novo sistema de filtragem que reduziu chamados diários no CX e elevou o NPS via pesquisas quanti e quali."
             }
           ]
         },
@@ -111,21 +111,21 @@
           "jobs": [
             {
               "year": "2023 — 2025",
-              "company": "",
+              "company": "Freelance",
               "role": "Independent Designer",
-              "details": ""
+              "details": "Consultoria e projetos independentes de design para marcas como RD Saúde, Drogasil, Raia, Veolia, Bivik Jeans, Black Jeans, Schioppa e Natuzzi Italia."
             },
             {
               "year": "2025",
-              "company": "",
+              "company": "Honey Be",
               "role": "Senior Designer & Brand Systems Designer",
-              "details": ""
+              "details": "Padrões visuais e bibliotecas no Figma com Auto Layout e automação parcial para e-commerce e social media, além de melhorias de usabilidade na página de produto até o handoff."
             },
             {
               "year": "2025 — Hoje",
-              "company": "",
+              "company": "Multiverso das Letras",
               "role": "Senior Designer",
-              "details": ""
+              "details": "Criação de KVs, e-mails e campanhas de educação aliada a scripts em Python, bibliotecas no Figma e agentes de IA para automatizar mockups, criativos e reduzir retrabalho do time."
             }
           ]
         }
@@ -184,17 +184,17 @@
           "role": "Motion design e animação"
         },
         {
-          "iconKey": "figjam",
+          "iconKey": "terminal",
           "name": "Sublime Text 3 · Terminal",
           "role": "Código e automações"
         },
         {
-          "iconKey": "claude",
+          "iconKey": "figjam",
           "name": "FigJam",
           "role": "Co-criação e alinhamento com o time"
         },
         {
-          "iconKey": "terminal",
+          "iconKey": "claude",
           "name": "Claude Code",
           "role": "Desenvolvimento"
         },
@@ -208,7 +208,7 @@
     "calligraphy": {
       "indexLabel": "(4)",
       "sectionLabel": "(O que faço offline)",
-      "lead": "",
+      "lead": "Longe das telas, componentes e vetores, eu escrevo à mão.",
       "description": "Caligrafia, lettering e traços que não passam por nenhum sistema. É onde eu treino o olho para o que depois vira acabamento no digital.",
       "images": [
         {
@@ -254,7 +254,7 @@
     "language": "en",
     "seo": {
       "title": "About | Will Jr.",
-      "description": " I started in tech, writing front-end code at agencies before moving into art direction and digital products. That path shaped how I work tod"
+      "description": "Systems architecture with craft discipline. I started in tech, writing front-end code at agencies before moving into art direction and digital products. That path shaped how I work tod"
     },
     "hero": {
       "titleLines": [
@@ -267,7 +267,7 @@
     "profile": {
       "indexLabel": "(1)",
       "sectionLabel": "(Profile)",
-      "lead": "",
+      "lead": "Systems architecture with craft discipline.",
       "paragraphs": [
         "I started in tech, writing front-end code at agencies before moving into art direction and digital products. That path shaped how I work today: turning subjective choices into shared visual and technical criteria that connect brand, product, and engineering under the same decision logic.",
         "I keep my eye for craft sharp through calligraphy, lettering, and hands-on work, and pair that sensibility with the infrastructure teams need to scale. My work spans from design systems and tokens to Python pipelines and AI automations that eliminate rework and unlock speed.",
@@ -284,15 +284,15 @@
           "jobs": [
             {
               "year": "2011 to 2013",
-              "company": "",
+              "company": "WM19",
               "role": "Front-end Developer",
-              "details": ""
+              "details": "Started out in agencies developing and structuring front-end code for web projects."
             },
             {
               "year": "2013 to 2014",
-              "company": "",
+              "company": "Savages.in",
               "role": "Front-end Web Developer",
-              "details": ""
+              "details": "Technical implementation of web interfaces, building the coding foundation that later guided my move into design."
             }
           ]
         },
@@ -302,27 +302,27 @@
           "jobs": [
             {
               "year": "2014 to 2015",
-              "company": "",
+              "company": "True :: Strategy HUB",
               "role": "Junior Art Director",
-              "details": ""
+              "details": "Official move into creative work, focusing on art direction and visual campaign rollouts."
             },
             {
               "year": "2015 to 2016",
-              "company": "",
+              "company": "Ateliê de Propaganda",
               "role": "Web Designer",
-              "details": ""
+              "details": "Designed web interfaces and digital assets for accounts including Lenovo, Philips, AOC, Roca, and Cadernos Jandaia."
             },
             {
               "year": "2017",
-              "company": "",
+              "company": "Agência Joe's",
               "role": "Freelance Art Director",
-              "details": ""
+              "details": "Targeted art direction and visual design projects for brands such as Ibis Hotels, Royal Canin, and Novo Nordisk."
             },
             {
               "year": "2017 to 2018",
-              "company": "",
+              "company": "FOR RESULTS",
               "role": "Art Director & UI Designer",
-              "details": ""
+              "details": "Art direction for clients including Raia Drogasil, Kiabi, 4BIO, Wiley, and Phonak, evolving into dedicated UI work focused on e-commerce KPIs, UI kits, and style guides."
             }
           ]
         },
@@ -332,27 +332,27 @@
           "jobs": [
             {
               "year": "2019 to 2020",
-              "company": "",
+              "company": "RD Saúde (Raia Drogasil)",
               "role": "UI Designer",
-              "details": ""
+              "details": "Interface standardization and new e-commerce components, including an icon set and the mobile homepage redesign for Droga Raia."
             },
             {
               "year": "2020 to 2021",
-              "company": "",
+              "company": "UOL",
               "role": "Product Designer",
-              "details": ""
+              "details": "Continuous evolution of the B2B paid media platforms UOL Ads and Dynad, running quant/qual research, Google Analytics and Hotjar analysis, and workshop facilitation."
             },
             {
               "year": "2021 to 2022",
-              "company": "",
+              "company": "Grupo Fleury",
               "role": "Product Designer",
-              "details": ""
+              "details": "Worked on a new-ventures squad supporting the post-launch evolution of online booking for fertility treatments, plus redesigning the FAQ experience across all group products."
             },
             {
               "year": "2022 to 2023",
-              "company": "",
+              "company": "Solfácil",
               "role": "Product Designer",
-              "details": ""
+              "details": "Continuous improvements to the B2B Marketplace (Loja Solfácil), designing a new filtering system that cut daily CX tickets and lifted NPS through quant and qual research."
             }
           ]
         },
@@ -362,21 +362,21 @@
           "jobs": [
             {
               "year": "2023 to 2025",
-              "company": "",
+              "company": "Freelance",
               "role": "Independent Designer",
-              "details": ""
+              "details": "Independent design consulting and projects for brands including RD Saúde, Drogasil, Raia, Veolia, Bivik Jeans, Black Jeans, Schioppa, and Natuzzi Italia."
             },
             {
               "year": "2025",
-              "company": "",
+              "company": "Honey Be",
               "role": "Senior Designer & Brand Systems Designer",
-              "details": ""
+              "details": "Visual standards and Figma libraries with Auto Layout and partial automation for e-commerce and social media, alongside product page usability improvements through handoff."
             },
             {
               "year": "2025 to Present",
-              "company": "",
+              "company": "Multiverso das Letras",
               "role": "Senior Designer",
-              "details": ""
+              "details": "Key visuals, email marketing, and education campaigns paired with Python scripts, Figma libraries, and AI agents to automate mockups, ad creatives, and cut team rework."
             }
           ]
         }
@@ -435,17 +435,17 @@
           "role": "Motion design and animation"
         },
         {
-          "iconKey": "figjam",
+          "iconKey": "terminal",
           "name": "Sublime Text 3 · Terminal",
           "role": "Code and automation"
         },
         {
-          "iconKey": "claude",
+          "iconKey": "figjam",
           "name": "FigJam",
           "role": "Co-creation and team alignment"
         },
         {
-          "iconKey": "terminal",
+          "iconKey": "claude",
           "name": "Claude Code",
           "role": "Development"
         },
@@ -459,7 +459,7 @@
     "calligraphy": {
       "indexLabel": "(4)",
       "sectionLabel": "(What I do offline)",
-      "lead": "",
+      "lead": "Away from screens, components, and vectors, I write by hand.",
       "description": "Calligraphy, lettering, and strokes that follow no system. It is where I train my eye for what later becomes polish in digital work.",
       "images": [
         {

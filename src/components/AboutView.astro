@@ -116,7 +116,7 @@ const profileJsonLd = {
                     >
                       <span class="tl__meta">
                         <span class="tl__yr">{job.year}</span>
-                        <span class="tl__co">{job.company}</span>
+                        <strong class="tl__co">{job.company}</strong>
                         <span class="tl__role">{job.role}</span>
                       </span>
                       <span class="tl__btn" aria-hidden="true">
@@ -127,7 +127,7 @@ const profileJsonLd = {
                     </button>
                     <div class="tl__box" id={panelId} role="region">
                       <div class="tl__box-in">
-                        <div class="tl__card">{job.details}</div>
+                        <p class="tl__card">{job.details}</p>
                       </div>
                     </div>
                   </li>
@@ -188,7 +188,7 @@ const profileJsonLd = {
         <h2 id="calligraphy-heading" class="lbl">{data.calligraphy.sectionLabel}</h2>
       </div>
       <div class="off">
-        <p class="lead scrub">{data.calligraphy.lead}</p>
+        <p class="lead scrub" data-dc>{data.calligraphy.lead}</p>
         <p class="scrub">{data.calligraphy.description}</p>
       </div>
       <div class="cal">
