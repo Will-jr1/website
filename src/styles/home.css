@@ -1483,8 +1483,8 @@
       .stack-item{flex-direction:row;align-items:center;gap:20px;padding:20px 0}
     }
     
-  /* Cursor customizado só no desktop: oculto em telas de toque */
-  @media (hover:none), (pointer:coarse){
+  /* Cursor customizado só no desktop: oculto em telas de toque e mobile */
+  @media (hover:none), (pointer:coarse), (max-width:1024px){
     #cursor,#cursor-face,#cursor-peace-cv,#cursor-eye{display:none !important;}
   }
 

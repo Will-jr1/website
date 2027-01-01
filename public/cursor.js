@@ -19,31 +19,28 @@
   /* ------------------------------------------------------------------
      1. CSS
   ------------------------------------------------------------------ */
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var isMobileOrTouch =
+    window.matchMedia('(hover: none), (pointer: coarse), (max-width: 1024px)').matches ||
+    !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (isMobileOrTouch) return;
 
   var style = document.createElement('style');
   style.textContent = [
-    '* { cursor: none !important; }',
-
-    '#wjr-cursor-face {',
-    '  position: fixed; top: 0; left: 0;',
-    '  pointer-events: none; z-index: 9999;',
-    '  mix-blend-mode: difference;',
-    '  opacity: 1; transition: opacity .15s ease;',
+    '@media (hover: hover) and (pointer: fine) and (min-width: 1025px) {',
+    '  * { cursor: none !important; }',
+    '  #wjr-cursor-face, #wjr-cursor-peace, #wjr-cursor-eye {',
+    '    position: fixed; top: 0; left: 0;',
+    '    pointer-events: none;',
+    '    mix-blend-mode: difference;',
+    '    transform: translate(-9999px, -9999px);',
+    '    transition: opacity .15s ease;',
+    '  }',
+    '  #wjr-cursor-face { z-index: 9999; opacity: 1; }',
+    '  #wjr-cursor-peace { z-index: 9999; opacity: 0; }',
+    '  #wjr-cursor-eye { z-index: 9998; opacity: 0; }',
     '}',
-
-    '#wjr-cursor-peace {',
-    '  position: fixed; top: 0; left: 0;',
-    '  pointer-events: none; z-index: 9999;',
-    '  mix-blend-mode: difference;',
-    '  opacity: 0; transition: opacity .15s ease;',
-    '}',
-
-    '#wjr-cursor-eye {',
-    '  position: fixed; top: 0; left: 0;',
-    '  pointer-events: none; z-index: 9998;',
-    '  opacity: 0; transition: opacity .15s ease;',
-    '  mix-blend-mode: difference;',
+    '@media (hover: none), (pointer: coarse), (max-width: 1024px) {',
+    '  #wjr-cursor-face, #wjr-cursor-peace, #wjr-cursor-eye { display: none !important; }',
     '}'
   ].join('\n');
   document.head.appendChild(style);
@@ -161,6 +158,12 @@
   var elx = -9999, ely = -9999;
   var LERP = 0.10;
   var raf = null;
+
+  document.addEventListener('touchstart', function () {
+    faceCv.style.display = 'none';
+    peaceCv.style.display = 'none';
+    eyeCv.style.display = 'none';
+  }, { passive: true, once: true });
 
   document.addEventListener('mousemove', function (e) {
     mx = e.clientX; my = e.clientY;

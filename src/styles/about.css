@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;background:none;border:none}
 
 /* cursor customizado (mesmo da home) - só em dispositivos com mouse */
 #cursor-face,#cursor-peace-cv,#cursor-eye{display:none}
-@media (hover:hover) and (pointer:fine){
+@media (hover:hover) and (pointer:fine) and (min-width:1025px){
   *{cursor:none}
   #cursor-face,#cursor-peace-cv,#cursor-eye{display:block;position:fixed;top:0;left:0;pointer-events:none;transform:translate(-9999px,-9999px);transition:opacity .15s ease}
   #cursor-face{z-index:9999;mix-blend-mode:difference;opacity:1}
